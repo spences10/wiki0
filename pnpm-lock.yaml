@@ -245,7 +245,7 @@ catalogs:
       version: 0.1.10
     '@twinkleplop/dockerfile':
       specifier: ^0.2.1
-      version: 0.2.2
+      version: 0.2.4
     '@twinkleplop/go':
       specifier: ^0.1.7
       version: 0.1.8
@@ -652,7 +652,7 @@ importers:
         version: 0.1.10
       '@twinkleplop/dockerfile':
         specifier: 'catalog:'
-        version: 0.2.2
+        version: 0.2.4
       '@twinkleplop/go':
         specifier: 'catalog:'
         version: 0.1.8
@@ -1564,9 +1564,6 @@ packages:
   '@twinkleplop/bash@0.1.10':
     resolution: {integrity: sha512-l07rw+wyWy91QpPWiKY/80S/uEQH/GsglexfJv0rdYxA93OImWu/hnx/sIJkFyGN2arsz58GiAw7U40jxHm53Q==}
 
-  '@twinkleplop/c@0.2.2':
-    resolution: {integrity: sha512-r1J5Ka3SARUtBGblNKXTwZ1dRizuBnLu1LkBx7j60bUUZ2Q6RI3xV3eWRlvlYKTtkp2RO45vuieIUO2F3xHDxA==}
-
   '@twinkleplop/c@0.2.4':
     resolution: {integrity: sha512-51vh5DzfaUnYuTNxvmPIq5NvDmFkY/BVcDyF33VsPNiwVegMs84Se/8gkhbt/olgbzz58SpJwH2k4deRNr4eDQ==}
 
@@ -1588,8 +1585,8 @@ packages:
   '@twinkleplop/diff@0.1.10':
     resolution: {integrity: sha512-3QfEps3yWSHk+BkwWRSXsVjH6Anu8zh9+TCIw5z/3wU1v0azVbBxjcTTVlUjLsWPatqDXlJ7m3xYM43bweuGqg==}
 
-  '@twinkleplop/dockerfile@0.2.2':
-    resolution: {integrity: sha512-QtuE6WRWjUIRp7MCwDE6XF3Ug1Qcs5jd8p9n4Mn9BJ7PA2FZRHji8fdcs7PauqVHK0POPI5JGYhHJ9ShBKEZvA==}
+  '@twinkleplop/dockerfile@0.2.4':
+    resolution: {integrity: sha512-Ub+XeqSJHKe1C3dgfaCMuI5C4Pz7d8r1h1e3XNq9a7xEZsZWDfJ27MkefHU7QivAUXPywEkcJk5dk9nFv8+8DQ==}
 
   '@twinkleplop/go@0.1.8':
     resolution: {integrity: sha512-MJYIw+COehNkaMMGeXIXXGNE3tWwgGp6C1ln2OjbSmbvpYuXOnHDFngiki2VCyGl1p1Ntvg4lSFQkcrm9oRuzw==}
@@ -3481,10 +3478,6 @@ snapshots:
     dependencies:
       '@twinkleplop/core': 0.4.1
 
-  '@twinkleplop/c@0.2.2':
-    dependencies:
-      '@twinkleplop/core': 0.3.2
-
   '@twinkleplop/c@0.2.4':
     dependencies:
       '@twinkleplop/core': 0.4.1
@@ -3510,9 +3503,9 @@ snapshots:
     dependencies:
       '@twinkleplop/core': 0.4.1
 
-  '@twinkleplop/dockerfile@0.2.2':
+  '@twinkleplop/dockerfile@0.2.4':
     dependencies:
-      '@twinkleplop/core': 0.3.2
+      '@twinkleplop/core': 0.4.1
 
   '@twinkleplop/go@0.1.8':
     dependencies:
