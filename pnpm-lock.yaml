@@ -233,7 +233,7 @@ catalogs:
       version: 0.1.10
     '@twinkleplop/c':
       specifier: ^0.2.1
-      version: 0.2.2
+      version: 0.2.4
     '@twinkleplop/cpp':
       specifier: ^0.2.1
       version: 0.2.2
@@ -640,7 +640,7 @@ importers:
         version: 0.1.10
       '@twinkleplop/c':
         specifier: 'catalog:'
-        version: 0.2.2
+        version: 0.2.4
       '@twinkleplop/cpp':
         specifier: 'catalog:'
         version: 0.2.2
@@ -1566,6 +1566,9 @@ packages:
 
   '@twinkleplop/c@0.2.2':
     resolution: {integrity: sha512-r1J5Ka3SARUtBGblNKXTwZ1dRizuBnLu1LkBx7j60bUUZ2Q6RI3xV3eWRlvlYKTtkp2RO45vuieIUO2F3xHDxA==}
+
+  '@twinkleplop/c@0.2.4':
+    resolution: {integrity: sha512-51vh5DzfaUnYuTNxvmPIq5NvDmFkY/BVcDyF33VsPNiwVegMs84Se/8gkhbt/olgbzz58SpJwH2k4deRNr4eDQ==}
 
   '@twinkleplop/core@0.3.2':
     resolution: {integrity: sha512-K4sKQFqTSpEjFz4eCmJGQA6ivtZgpBKdZzu3AzKIP5jwstJWHPI5eWtJgfv6vTsxDVHr3WY02gXnwL3+Rzndhg==}
@@ -3478,6 +3481,10 @@ snapshots:
   '@twinkleplop/c@0.2.2':
     dependencies:
       '@twinkleplop/core': 0.3.2
+
+  '@twinkleplop/c@0.2.4':
+    dependencies:
+      '@twinkleplop/core': 0.4.1
 
   '@twinkleplop/core@0.3.2': {}
 
