@@ -278,7 +278,7 @@ catalogs:
       version: 0.1.8
     '@twinkleplop/sql':
       specifier: ^0.1.7
-      version: 0.1.8
+      version: 0.1.10
     '@twinkleplop/svelte':
       specifier: ^0.1.7
       version: 0.1.8
@@ -685,7 +685,7 @@ importers:
         version: 0.1.8
       '@twinkleplop/sql':
         specifier: 'catalog:'
-        version: 0.1.8
+        version: 0.1.10
       '@twinkleplop/svelte':
         specifier: 'catalog:'
         version: 0.1.8
@@ -1624,8 +1624,8 @@ packages:
   '@twinkleplop/rust@0.1.8':
     resolution: {integrity: sha512-wSS1KrX6oX6N4iCEL2O10Eg2Nv6qk5+WWSfyJ2KC+lHPPwaTdeNY+U+GVdXK/9jRW6Js338qUR+mk7J7TjrnvA==}
 
-  '@twinkleplop/sql@0.1.8':
-    resolution: {integrity: sha512-JJfsnRpz0mFFlfMWJhm45Q3L5A54MXom+nV6pCJ6lR6LpBt0vZrtRSJkVNhMH83pyrwT08iAy2ZGFu7ptPB8RQ==}
+  '@twinkleplop/sql@0.1.10':
+    resolution: {integrity: sha512-AJs+Y42wB/8bTlEw7lGleqGLrQyG+zyWfuxkIBCn6+xxyvPH5nZAzhRbBFj1VmfKaHOilPhGw+KArnaSkwQeeg==}
 
   '@twinkleplop/svelte@0.1.8':
     resolution: {integrity: sha512-9gJ6QwdcxR8ns2Mg7CRqSHr3eFhUikB2RT9r5moKcx/cZncSOGfyn5erwT80r3SBBb4nzO2qPiaGHhcuAem4Cw==}
@@ -3569,9 +3569,9 @@ snapshots:
     dependencies:
       '@twinkleplop/core': 0.3.2
 
-  '@twinkleplop/sql@0.1.8':
+  '@twinkleplop/sql@0.1.10':
     dependencies:
-      '@twinkleplop/core': 0.3.2
+      '@twinkleplop/core': 0.4.1
 
   '@twinkleplop/svelte@0.1.8':
     dependencies:
