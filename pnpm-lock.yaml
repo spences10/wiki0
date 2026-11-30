@@ -284,7 +284,7 @@ catalogs:
       version: 0.1.8
     '@twinkleplop/toml':
       specifier: ^0.1.7
-      version: 0.1.8
+      version: 0.1.10
     '@twinkleplop/tsx':
       specifier: ^0.1.7
       version: 0.1.8
@@ -691,7 +691,7 @@ importers:
         version: 0.1.8
       '@twinkleplop/toml':
         specifier: 'catalog:'
-        version: 0.1.8
+        version: 0.1.10
       '@twinkleplop/tsx':
         specifier: 'catalog:'
         version: 0.1.8
@@ -1630,8 +1630,8 @@ packages:
   '@twinkleplop/svelte@0.1.8':
     resolution: {integrity: sha512-9gJ6QwdcxR8ns2Mg7CRqSHr3eFhUikB2RT9r5moKcx/cZncSOGfyn5erwT80r3SBBb4nzO2qPiaGHhcuAem4Cw==}
 
-  '@twinkleplop/toml@0.1.8':
-    resolution: {integrity: sha512-wGFytm/RPS9UsjyDfqKWDlJ2pDuCzE3Qz9rdPAVVzF9j3QaWQKYyb91bcWd9GtuWvnhTqhbqQCNB/vKnb6I4dg==}
+  '@twinkleplop/toml@0.1.10':
+    resolution: {integrity: sha512-2CCsbVgChGRngJwPimiTRq/Y5oRAr42umCbfJr5w7TKXobXVYHEjSXp2y95qOr4YzQFNJjnFTK3aklLD0dZp2w==}
 
   '@twinkleplop/tsx@0.1.8':
     resolution: {integrity: sha512-6+mY1LeZAk6nu7qpoYFEhvbq9XjXbdkkCbN+oJRZ/p+Ef1EOdtit6hxYOsy61vGMKK8p9qVRziltycb6pygU4A==}
@@ -3579,9 +3579,9 @@ snapshots:
       '@twinkleplop/css': 0.1.8
       '@twinkleplop/javascript': 0.1.8
 
-  '@twinkleplop/toml@0.1.8':
+  '@twinkleplop/toml@0.1.10':
     dependencies:
-      '@twinkleplop/core': 0.3.2
+      '@twinkleplop/core': 0.4.1
 
   '@twinkleplop/tsx@0.1.8':
     dependencies:
