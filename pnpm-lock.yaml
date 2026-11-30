@@ -257,7 +257,7 @@ catalogs:
       version: 0.1.10
     '@twinkleplop/ini':
       specifier: ^0.1.7
-      version: 0.1.8
+      version: 0.1.10
     '@twinkleplop/javascript':
       specifier: ^0.1.7
       version: 0.1.10
@@ -664,7 +664,7 @@ importers:
         version: 0.1.10
       '@twinkleplop/ini':
         specifier: 'catalog:'
-        version: 0.1.8
+        version: 0.1.10
       '@twinkleplop/javascript':
         specifier: 'catalog:'
         version: 0.1.10
@@ -1600,8 +1600,8 @@ packages:
   '@twinkleplop/html@0.1.8':
     resolution: {integrity: sha512-j9AnYXx7u53UmXYEcw6CztJMRpC9VqGPxk9ahR+vUUfU7tlWRzKrSP8OwPW5pVki32SDeeak+NU2fjvsru/BEA==}
 
-  '@twinkleplop/ini@0.1.8':
-    resolution: {integrity: sha512-qIjXHx2zNxCE4klIqlsQo4kXXRgchLYUM8KBYGEDGUZ0pv1EQ/Eg1Y3ij2ahp3L2MUHOcdXvi4ZCT1kqYO2PyA==}
+  '@twinkleplop/ini@0.1.10':
+    resolution: {integrity: sha512-joyM8iXkem5mNwxNzLWk28dzv2n37+Rxuday4/3RR9eEzgh4/N3nPYU52iIW2xFgmy4y9cUnooFDRXSqxWAUnQ==}
 
   '@twinkleplop/javascript@0.1.10':
     resolution: {integrity: sha512-H9z7NuWdurIlWi2tIwfYq2WIBeHMx6fGdOCx3NRHCXJm/XltZJfb6t5bg+ZpaoqzAKSR0SSG9MOKwP8Prg7P8Q==}
@@ -3533,9 +3533,9 @@ snapshots:
       '@twinkleplop/css': 0.1.8
       '@twinkleplop/javascript': 0.1.8
 
-  '@twinkleplop/ini@0.1.8':
+  '@twinkleplop/ini@0.1.10':
     dependencies:
-      '@twinkleplop/core': 0.3.2
+      '@twinkleplop/core': 0.4.1
 
   '@twinkleplop/javascript@0.1.10':
     dependencies:
