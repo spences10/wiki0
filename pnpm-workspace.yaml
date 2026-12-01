@@ -33,7 +33,7 @@ catalog:
   '@twinkleplop/javascript': ^0.1.7
   '@twinkleplop/json': ^0.1.7
   '@twinkleplop/markdown': ^0.2.1
-  '@twinkleplop/markdown-core': ^0.2.1
+  '@twinkleplop/markdown-core': ^0.3.0
   '@twinkleplop/python': ^0.1.7
   '@twinkleplop/rust': ^0.1.7
   '@twinkleplop/sql': ^0.1.7
