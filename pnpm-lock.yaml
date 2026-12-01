@@ -272,7 +272,7 @@ catalogs:
       version: 0.2.2
     '@twinkleplop/python':
       specifier: ^0.1.7
-      version: 0.1.8
+      version: 0.1.10
     '@twinkleplop/rust':
       specifier: ^0.1.7
       version: 0.1.8
@@ -679,7 +679,7 @@ importers:
         version: 0.2.2
       '@twinkleplop/python':
         specifier: 'catalog:'
-        version: 0.1.8
+        version: 0.1.10
       '@twinkleplop/rust':
         specifier: 'catalog:'
         version: 0.1.8
@@ -1618,8 +1618,8 @@ packages:
   '@twinkleplop/markdown@0.2.4':
     resolution: {integrity: sha512-INVYyFG6p0rT0MwqixJl/tKzAs1DdDaU2cJER9y4kUCCw8ucdleUBoS0dSjffn5cweoOBZkqEqKQ0yD+gYnpsA==}
 
-  '@twinkleplop/python@0.1.8':
-    resolution: {integrity: sha512-Du17Wr9xLYZccA9onbFlNjUkqS/WoAhjKGbB4NtwjlvLic1Rqqu7QsQw/VrbX861ryGOHefdNU/ANVqkasFXtg==}
+  '@twinkleplop/python@0.1.10':
+    resolution: {integrity: sha512-LMn9Ihp2mO9hxYgbaDDOcbsf0P5QjzZq9SJOrMv+Rvzz1eUWm5vJu77XFhBXk7/idOUuJPQuv16jsmG4/V3Oxg==}
 
   '@twinkleplop/rust@0.1.8':
     resolution: {integrity: sha512-wSS1KrX6oX6N4iCEL2O10Eg2Nv6qk5+WWSfyJ2KC+lHPPwaTdeNY+U+GVdXK/9jRW6Js338qUR+mk7J7TjrnvA==}
@@ -3561,9 +3561,9 @@ snapshots:
     dependencies:
       '@twinkleplop/core': 0.4.1
 
-  '@twinkleplop/python@0.1.8':
+  '@twinkleplop/python@0.1.10':
     dependencies:
-      '@twinkleplop/core': 0.3.2
+      '@twinkleplop/core': 0.4.1
 
   '@twinkleplop/rust@0.1.8':
     dependencies:
