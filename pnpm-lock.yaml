@@ -359,7 +359,7 @@ catalogs:
       version: 3.7.1
     tailwind-variants:
       specifier: ^4.0.0
-      version: 4.0.2
+      version: 4.1.0
     tailwindcss:
       specifier: ^4.3.4
       version: 4.3.5
@@ -504,7 +504,7 @@ importers:
         version: 3.7.1
       tailwind-variants:
         specifier: 'catalog:'
-        version: 4.0.2
+        version: 4.1.0
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -745,7 +745,7 @@ importers:
         version: 3.7.1
       tailwind-variants:
         specifier: 'catalog:'
-        version: 4.0.2
+        version: 4.1.0
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -1579,9 +1579,6 @@ packages:
   '@twinkleplop/css@0.1.10':
     resolution: {integrity: sha512-WKJ6jWbjoN6j9+ZMYR1HipkoQdxKf822NBeZIs8FlihN7moAo21oa80hW0MK0RB2/MuBs7AH40eG90BCVo7OzQ==}
 
-  '@twinkleplop/css@0.1.8':
-    resolution: {integrity: sha512-OwPt+cYSOUP3sVXq7Zt6pWVY4ce87t1EUgyHakhz36TGxYitnIA7DXeFmoyHCnFW8ZjfNjKCa8HAwARLTZstmQ==}
-
   '@twinkleplop/diff@0.1.10':
     resolution: {integrity: sha512-3QfEps3yWSHk+BkwWRSXsVjH6Anu8zh9+TCIw5z/3wU1v0azVbBxjcTTVlUjLsWPatqDXlJ7m3xYM43bweuGqg==}
 
@@ -1597,17 +1594,11 @@ packages:
   '@twinkleplop/html@0.1.10':
     resolution: {integrity: sha512-lJcIkpptTyXZTgGBQG4zIb367RikwfZ6jboA0/TiJcDn8htMpS0AyvUbe7c4j4p2h8/jdrrUBMseHoyQx+EPsA==}
 
-  '@twinkleplop/html@0.1.8':
-    resolution: {integrity: sha512-j9AnYXx7u53UmXYEcw6CztJMRpC9VqGPxk9ahR+vUUfU7tlWRzKrSP8OwPW5pVki32SDeeak+NU2fjvsru/BEA==}
-
   '@twinkleplop/ini@0.1.10':
     resolution: {integrity: sha512-joyM8iXkem5mNwxNzLWk28dzv2n37+Rxuday4/3RR9eEzgh4/N3nPYU52iIW2xFgmy4y9cUnooFDRXSqxWAUnQ==}
 
   '@twinkleplop/javascript@0.1.10':
     resolution: {integrity: sha512-H9z7NuWdurIlWi2tIwfYq2WIBeHMx6fGdOCx3NRHCXJm/XltZJfb6t5bg+ZpaoqzAKSR0SSG9MOKwP8Prg7P8Q==}
-
-  '@twinkleplop/javascript@0.1.8':
-    resolution: {integrity: sha512-2VAws4GFrZ19Gfr7s6/cxoATIqVbOYEsmsASu1YZaPo/qBW7sLVqoWQlN7Ft1qakudgdoPFx7s71Caeyn+2C5g==}
 
   '@twinkleplop/json@0.1.10':
     resolution: {integrity: sha512-Ho7SPOy4JA6upxl5+I6Z1HD3czQXVLgO0MjdDohcC3BF/lvCtBFdlohqOLVG4VH57jVTO8Ncv/LqN+sg9nQOuA==}
@@ -2686,8 +2677,8 @@ packages:
   tailwind-merge@3.7.1:
     resolution: {integrity: sha512-v7y4BV4FUlO8exj/4M5UXKeoowDiuugVUg3tkMNIyOUCOHy5xp8+5aWQeXCtZ2491sUV1YPsVeM9EveZ6/xuZQ==}
 
-  tailwind-variants@4.0.2:
-    resolution: {integrity: sha512-sZvOFkfe5LlYG/crRX5IvP3oUHmJPu+7WmrLQFvF0kCRq51C+lurlzFMm/jURG/5keT7VOJ/it0N3jkzYux85w==}
+  tailwind-variants@4.1.0:
+    resolution: {integrity: sha512-oAYpaB3eFFpitkhcaVD+q9Q+evW2L2AHC6uNuIMHqa8WZGVi17OanN4j5d1l99fGDYBWq9LYg0ew/458XVXWlQ==}
     engines: {node: '>=16.9.x', pnpm: '>=7.x'}
 
   tailwindcss@4.3.5:
@@ -3501,10 +3492,6 @@ snapshots:
     dependencies:
       '@twinkleplop/core': 0.4.1
 
-  '@twinkleplop/css@0.1.8':
-    dependencies:
-      '@twinkleplop/core': 0.3.2
-
   '@twinkleplop/diff@0.1.10':
     dependencies:
       '@twinkleplop/core': 0.4.1
@@ -3527,12 +3514,6 @@ snapshots:
       '@twinkleplop/css': 0.1.10
       '@twinkleplop/javascript': 0.1.10
 
-  '@twinkleplop/html@0.1.8':
-    dependencies:
-      '@twinkleplop/core': 0.3.2
-      '@twinkleplop/css': 0.1.8
-      '@twinkleplop/javascript': 0.1.8
-
   '@twinkleplop/ini@0.1.10':
     dependencies:
       '@twinkleplop/core': 0.4.1
@@ -3542,12 +3523,6 @@ snapshots:
       '@twinkleplop/core': 0.4.1
       '@twinkleplop/css': 0.1.10
       '@twinkleplop/html': 0.1.10
-
-  '@twinkleplop/javascript@0.1.8':
-    dependencies:
-      '@twinkleplop/core': 0.3.2
-      '@twinkleplop/css': 0.1.8
-      '@twinkleplop/html': 0.1.8
 
   '@twinkleplop/json@0.1.10':
     dependencies:
@@ -4586,7 +4561,7 @@ snapshots:
 
   tailwind-merge@3.7.1: {}
 
-  tailwind-variants@4.0.2: {}
+  tailwind-variants@4.1.0: {}
 
   tailwindcss@4.3.5: {}
 
