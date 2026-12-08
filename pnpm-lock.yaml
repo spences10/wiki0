@@ -188,16 +188,16 @@ catalogs:
       version: 3.1.0
     '@fontsource-variable/martian-mono':
       specifier: ^5.3.0
-      version: 5.3.0
+      version: 5.3.1
     '@fontsource-variable/mona-sans':
       specifier: ^5.3.0
-      version: 5.3.0
+      version: 5.3.1
     '@fontsource/martian-mono':
       specifier: ^5.3.0
-      version: 5.3.0
+      version: 5.3.1
     '@fontsource/mona-sans':
       specifier: ^5.3.0
-      version: 5.3.0
+      version: 5.3.1
     '@lucide/svelte':
       specifier: ^1.61.0
       version: 1.88.0
@@ -417,16 +417,16 @@ importers:
     devDependencies:
       '@fontsource-variable/martian-mono':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource-variable/mona-sans':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/martian-mono':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/mona-sans':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@lucide/svelte':
         specifier: 'catalog:'
         version: 1.88.0(svelte@5.60.2)
@@ -619,10 +619,10 @@ importers:
     devDependencies:
       '@fontsource-variable/martian-mono':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource-variable/mona-sans':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@lucide/svelte':
         specifier: 'catalog:'
         version: 1.88.0(svelte@5.60.2)
@@ -866,17 +866,17 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/martian-mono@5.3.0':
-    resolution: {integrity: sha512-0wVODx9ILwNnaYC4XCuSaFRYtj1Prd89MRVaSuv2ng6zLiQkS4SepaWEPefs7vqCZS8sbEOA8jb/4F5KNMnGdg==}
+  '@fontsource-variable/martian-mono@5.3.1':
+    resolution: {integrity: sha512-9SNMM0/LeboU5IAey0nbKeiM6jkdEsC3vFb9SURbWggcotSB26lvtLIPDKS8V5a43epWabJZalZCUVhjvYsaqA==}
 
-  '@fontsource-variable/mona-sans@5.3.0':
-    resolution: {integrity: sha512-PkxRB3KI4z9Gjpk7vVqgO3GMSyQuOIIj4TaRDbvbcDj8SzWwI38jvLTQxJM/cTRorhcT7h8qjcllR+qjRtM/Fg==}
+  '@fontsource-variable/mona-sans@5.3.1':
+    resolution: {integrity: sha512-pPgji4uOmY32JI9zfn8C0mo/l6M0BohPoUkBzE7ZjrkEogAOYzNEBTCBNOnz7Jk2I+qtypDtuYIID+AQ34H87Q==}
 
-  '@fontsource/martian-mono@5.3.0':
-    resolution: {integrity: sha512-0iTnU6SZi6j5z4ymwlZGep6akvp/xWm+r+WyZO9hMfDJWX+dsFLipQp9zO02S0lkUQ+zAahcZNy3XLiNP+gVqQ==}
+  '@fontsource/martian-mono@5.3.1':
+    resolution: {integrity: sha512-Ang8SfA2tg4BV4McDkanrCwCWVSuL1Grl02Vhbn8SleKeVdvmn3WE9+PemfUPWGM3jhqk0YldNUFpsaits8WgQ==}
 
-  '@fontsource/mona-sans@5.3.0':
-    resolution: {integrity: sha512-+K4yLnbbtNfYuR1Znpq9kWEJUYD1W0yQ5DhWde93lC3O8VHXtydoM0bHZBvO6DofIYEXgZlZU14A9yFClisL+g==}
+  '@fontsource/mona-sans@5.3.1':
+    resolution: {integrity: sha512-eeOt74j+VBoif7iBj8jSIQhPs47WFVelzEVavXPin5j5c8sBUftT7OyI0TCgZOmPxVf2861DcVT5eJvTjGG8FA==}
 
   '@internationalized/date@3.12.4':
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
@@ -2971,13 +2971,13 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/martian-mono@5.3.0': {}
+  '@fontsource-variable/martian-mono@5.3.1': {}
 
-  '@fontsource-variable/mona-sans@5.3.0': {}
+  '@fontsource-variable/mona-sans@5.3.1': {}
 
-  '@fontsource/martian-mono@5.3.0': {}
+  '@fontsource/martian-mono@5.3.1': {}
 
-  '@fontsource/mona-sans@5.3.0': {}
+  '@fontsource/mona-sans@5.3.1': {}
 
   '@internationalized/date@3.12.4':
     dependencies:
