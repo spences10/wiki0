@@ -69,9 +69,9 @@
 		<Sidebar.Group>
 			<Sidebar.GroupLabel>
 				Docs
-				<span class="ml-auto tabular-nums"
-					>{app.documents.length}</span
-				>
+				<span class="ml-auto tabular-nums">
+					{app.documents.length}
+				</span>
 			</Sidebar.GroupLabel>
 			<Sidebar.GroupContent>
 				<!-- Paths show on hover, after a pause so scanning the tree stays quiet. -->

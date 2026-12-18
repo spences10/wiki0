@@ -46,10 +46,12 @@
 	{#snippet copy()}
 		<p>
 			wiki0 resolves Markdown links and <code
-				class="font-mono text-[0.9em]">[[wikilinks]]</code
-			>, down to the heading. That's how the replaced decision points
-			to the one that replaced it, and why docs that others link to
-			rank a little higher.
+				class="font-mono text-[0.9em]"
+			>
+				[[wikilinks]]
+			</code>, down to the heading. That's how the replaced decision
+			points to the one that replaced it, and why docs that others
+			link to rank a little higher.
 		</p>
 	{/snippet}
 

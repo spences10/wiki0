@@ -83,9 +83,9 @@
 				<Card.Header>
 					<Card.Title>Findings by rule</Card.Title>
 				</Card.Header>
-				<Card.Content
-					><LintRuleChart issues={result.issues} /></Card.Content
-				>
+				<Card.Content>
+					<LintRuleChart issues={result.issues} />
+				</Card.Content>
 			</Card.Root>
 		{/if}
 
@@ -151,9 +151,9 @@
 											{issue.severity}
 										</Badge>
 									</Table.Cell>
-									<Table.Cell class="font-mono text-xs"
-										>{issue.rule}</Table.Cell
-									>
+									<Table.Cell class="font-mono text-xs">
+										{issue.rule}
+									</Table.Cell>
 									<Table.Cell class="font-mono text-xs">
 										<a
 											href={issue_href(issue.path, issue.line)}
@@ -170,8 +170,9 @@
 												{#each issue.suggestions as suggestion, suggestion_index (suggestion)}
 													{suggestion_index > 0 ? ', ' : ''}<code
 														class="font-mono text-xs"
-														>{suggestion}</code
 													>
+														{suggestion}
+													</code>
 												{/each}?
 											</span>
 										{/if}

@@ -199,8 +199,9 @@
 		<aside class="breakdown" aria-live="polite">
 			{#key selected.citation}
 				<p class="breakdown-title" in:fade={{ duration: 250 }}>
-					<span class="font-mono">{file_name(selected.citation)}</span
-					>
+					<span class="font-mono">
+						{file_name(selected.citation)}
+					</span>
 					<span>
 						{selected.text_rank === selected.final_rank
 							? `stays #${selected.final_rank + 1}`

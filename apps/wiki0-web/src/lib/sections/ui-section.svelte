@@ -69,11 +69,13 @@
 	{#snippet copy()}
 		<p>
 			To read what your agent cites, ask it to show you. It runs <code
-				class="font-mono text-[0.9em]">wiki0 ui</code
-			>, which starts a local docs browser and prints its address.
-			Every doc is rendered with working links, search opens a result
-			at its cited lines, and the health area shows the index, lint
-			and the link graph.
+				class="font-mono text-[0.9em]"
+			>
+				wiki0 ui
+			</code>, which starts a local docs browser and prints its
+			address. Every doc is rendered with working links, search opens
+			a result at its cited lines, and the health area shows the
+			index, lint and the link graph.
 		</p>
 	{/snippet}
 
@@ -82,9 +84,9 @@
 		<p class="run">
 			<span class="text-muted-foreground">$</span>
 			{command}
-			<span class="block text-muted-foreground"
-				>http://127.0.0.1:4100/#token=…</span
-			>
+			<span class="block text-muted-foreground">
+				http://127.0.0.1:4100/#token=…
+			</span>
 		</p>
 	</div>
 
@@ -130,8 +132,9 @@
 			opener?.focus({ preventScroll: true });
 		}}
 	>
-		<Dialog.Title class="pr-10 text-base">{shot.caption}</Dialog.Title
-		>
+		<Dialog.Title class="pr-10 text-base">
+			{shot.caption}
+		</Dialog.Title>
 		<div class="viewer">
 			{#key viewing}
 				<div

@@ -78,9 +78,9 @@
 			>
 				<RotateCw aria-hidden="true" />
 			</Button>
-			<Button variant="outline" size="sm" onclick={view.reset}
-				>Reset</Button
-			>
+			<Button variant="outline" size="sm" onclick={view.reset}>
+				Reset
+			</Button>
 		</div>
 	</div>
 	<div
@@ -146,9 +146,9 @@
 			</Svg>
 			<Tooltip.Root>
 				{#snippet children({ data: tower }: { data: Tower })}
-					<Tooltip.Header
-						>{tower.heading ?? short_name(tower.path)}</Tooltip.Header
-					>
+					<Tooltip.Header>
+						{tower.heading ?? short_name(tower.path)}
+					</Tooltip.Header>
 					<Tooltip.List>
 						<Tooltip.Item label="Tokens" value={tower.tokens} />
 						<Tooltip.Item label="Section" value={tower.citation} />

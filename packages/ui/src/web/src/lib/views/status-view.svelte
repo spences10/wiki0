@@ -113,8 +113,10 @@
 												{#if name === 'deleted'}{path}{:else}
 													<a
 														href="/docs/{encode_doc_path(path)}"
-														class="hover:text-accent">{path}</a
+														class="hover:text-accent"
 													>
+														{path}
+													</a>
 												{/if}
 											</li>
 										{/each}
@@ -133,9 +135,9 @@
 				<Card.Root class="gap-1 py-4">
 					<Card.Header class="px-5">
 						<Card.Description>{tile.label}</Card.Description>
-						<Card.Title class="text-2xl tabular-nums"
-							>{tile.value}</Card.Title
-						>
+						<Card.Title class="text-2xl tabular-nums">
+							{tile.value}
+						</Card.Title>
 					</Card.Header>
 					<Card.Content class="px-5 text-xs text-muted-foreground">
 						{tile.detail}
@@ -170,9 +172,9 @@
 				/>
 				{#if status.location.config_path}
 					<p class="text-muted-foreground">
-						Config: <span class="font-mono text-xs"
-							>{status.location.config_path}</span
-						>
+						Config: <span class="font-mono text-xs">
+							{status.location.config_path}
+						</span>
 					</p>
 				{/if}
 				{#if index.warnings.length > 0}
@@ -196,13 +198,13 @@
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Index skyline</Card.Title>
-					<Card.Description
-						>How the largest documents were chunked</Card.Description
-					>
+					<Card.Description>
+						How the largest documents were chunked
+					</Card.Description>
 				</Card.Header>
-				<Card.Content
-					><IndexSkyline documents={chunks} /></Card.Content
-				>
+				<Card.Content>
+					<IndexSkyline documents={chunks} />
+				</Card.Content>
 			</Card.Root>
 		{/if}
 
@@ -217,24 +219,24 @@
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Document types</Card.Title>
-					<Card.Description
-						>From frontmatter or folder</Card.Description
-					>
+					<Card.Description>
+						From frontmatter or folder
+					</Card.Description>
 				</Card.Header>
-				<Card.Content
-					><CountDonut counts={types} unit="docs" /></Card.Content
-				>
+				<Card.Content>
+					<CountDonut counts={types} unit="docs" />
+				</Card.Content>
 			</Card.Root>
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Statuses</Card.Title>
-					<Card.Description
-						>Superseded docs rank much lower</Card.Description
-					>
+					<Card.Description>
+						Superseded docs rank much lower
+					</Card.Description>
 				</Card.Header>
-				<Card.Content
-					><CountDonut counts={statuses} unit="docs" /></Card.Content
-				>
+				<Card.Content>
+					<CountDonut counts={statuses} unit="docs" />
+				</Card.Content>
 			</Card.Root>
 		</div>
 	{/if}

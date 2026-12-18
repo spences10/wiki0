@@ -74,8 +74,9 @@
 					<Tabs.Trigger
 						{value}
 						class="rounded-full px-4 py-1.5 text-muted-foreground transition-colors hover:text-foreground data-active:bg-white data-active:text-[#2e1065] data-active:shadow-sm data-active:hover:text-[#2e1065] dark:data-active:bg-white dark:data-active:text-[#2e1065]"
-						>{name}</Tabs.Trigger
 					>
+						{name}
+					</Tabs.Trigger>
 				{/each}
 			</Tabs.List>
 			<div class="panels">
@@ -114,9 +115,11 @@
 						>
 							<p class="text-muted-foreground">
 								For MCP clients, add <code
-									class="font-mono text-[0.9em]">@wiki0/mcp</code
-								>. The agent gets search, show, lint, index and the
-								link graph as tools.
+									class="font-mono text-[0.9em]"
+								>
+									@wiki0/mcp
+								</code>. The agent gets search, show, lint, index and
+								the link graph as tools.
 							</p>
 							{@render code_block(mcp, 'Copy MCP config')}
 						</div>

@@ -60,9 +60,9 @@
 					style:background={slice.color}
 				></span>
 				<span class="truncate">{slice.key}</span>
-				<span class="ml-auto text-muted-foreground tabular-nums"
-					>{slice.count}</span
-				>
+				<span class="ml-auto text-muted-foreground tabular-nums">
+					{slice.count}
+				</span>
 			</li>
 		{/each}
 	</ul>

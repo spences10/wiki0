@@ -141,8 +141,9 @@
 		</Svg>
 		<Tooltip.Root>
 			{#snippet children({ data: tower }: { data: Tower })}
-				<Tooltip.Header>{tower.heading ?? tower.title}</Tooltip.Header
-				>
+				<Tooltip.Header>
+					{tower.heading ?? tower.title}
+				</Tooltip.Header>
 				<Tooltip.List>
 					<Tooltip.Item label="Tokens" value={tower.tokens} />
 					<Tooltip.Item label="Chunk" value={tower.citation} />

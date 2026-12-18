@@ -58,14 +58,14 @@
 		</a>
 		<ul class="flex items-center gap-1 text-sm">
 			<li>
-				<a class="rounded-md px-3 py-1.5 hover:bg-muted" href="#use"
-					>Use it</a
-				>
+				<a class="rounded-md px-3 py-1.5 hover:bg-muted" href="#use">
+					Use it
+				</a>
 			</li>
 			<li>
-				<a class="rounded-md px-3 py-1.5 hover:bg-muted" href={repo}
-					>GitHub</a
-				>
+				<a class="rounded-md px-3 py-1.5 hover:bg-muted" href={repo}>
+					GitHub
+				</a>
 			</li>
 		</ul>
 	</nav>
@@ -119,9 +119,9 @@
 			</div>
 			<p class="crumbs">
 				{#each folders as folder (folder)}
-					<span>{folder}</span><span class="sep" aria-hidden="true"
-						>›</span
-					>
+					<span>{folder}</span><span class="sep" aria-hidden="true">
+						›
+					</span>
 				{/each}
 				<span class="current">{file}</span>
 			</p>

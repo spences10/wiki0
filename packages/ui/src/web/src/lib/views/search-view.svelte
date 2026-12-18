@@ -92,9 +92,9 @@
 			{/if}
 		</div>
 		{#each response.warnings as warning (warning)}
-			<Alert.Root
-				><Alert.Description>{warning}</Alert.Description></Alert.Root
-			>
+			<Alert.Root>
+				<Alert.Description>{warning}</Alert.Description>
+			</Alert.Root>
 		{/each}
 
 		<ol class="space-y-4" class:opacity-60={loading}>
@@ -145,8 +145,9 @@
 									{#if part.match}
 										<mark
 											class="rounded-sm bg-signal/20 px-0.5 text-foreground"
-											>{part.text}</mark
 										>
+											{part.text}
+										</mark>
 									{:else}{part.text}{/if}
 								{/each}
 							</p>

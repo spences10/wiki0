@@ -39,9 +39,9 @@
 		<Empty.Root class="min-h-svh">
 			<Empty.Header>
 				<Empty.Media variant="icon"><KeyRoundIcon /></Empty.Media>
-				<Empty.Title
-					>Open the link from <code>wiki0 ui</code></Empty.Title
-				>
+				<Empty.Title>
+					Open the link from <code>wiki0 ui</code>
+				</Empty.Title>
 				<Empty.Description>
 					This page needs the access token in the URL that
 					<code class="font-mono">wiki0 ui</code> prints. Run it again to

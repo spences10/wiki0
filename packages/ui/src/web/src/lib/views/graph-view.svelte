@@ -60,9 +60,9 @@
 		<Card.Content class="space-y-4">
 			<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
 				<Select.Root type="single" bind:value={group_by}>
-					<Select.Trigger class="w-48"
-						>{group_labels[group_by]}</Select.Trigger
-					>
+					<Select.Trigger class="w-48">
+						{group_labels[group_by]}
+					</Select.Trigger>
 					<Select.Content>
 						{#each Object.entries(group_labels) as [value, label] (value)}
 							<Select.Item {value}>{label}</Select.Item>

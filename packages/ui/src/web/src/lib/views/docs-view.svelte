@@ -449,9 +449,9 @@
 											class="mt-1 size-3 shrink-0 rotate-180 text-muted-foreground group-hover:text-accent"
 										/>
 										<span class="min-w-0">
-											<span class="block truncate"
-												>{source.title}</span
-											>
+											<span class="block truncate">
+												{source.title}
+											</span>
 											<span
 												class="block truncate font-mono text-xs text-muted-foreground"
 											>

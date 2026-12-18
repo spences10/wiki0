@@ -70,8 +70,10 @@
 		<li>
 			<a
 				class="hover:text-foreground"
-				href="https://www.npmjs.com/package/@wiki0/cli">npm</a
+				href="https://www.npmjs.com/package/@wiki0/cli"
 			>
+				npm
+			</a>
 		</li>
 	</ul>
 </footer>
