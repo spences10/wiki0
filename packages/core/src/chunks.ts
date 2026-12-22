@@ -49,7 +49,20 @@ export function chunk_markdown(
 	title: string,
 	line_offset = 0,
 ): DocumentChunk[] {
-	const blocks = lex_blocks(content, line_offset);
+	return chunk_blocks(
+		content,
+		title,
+		line_offset,
+		lex_blocks(content, line_offset),
+	);
+}
+
+export function chunk_blocks(
+	content: string,
+	title: string,
+	line_offset: number,
+	blocks: Block[],
+): DocumentChunk[] {
 	const sections = group_sections(blocks, title, line_offset);
 	const merged = merge_small_sections(sections);
 	const lines = content.replace(/\r\n?/gu, '\n').split('\n');

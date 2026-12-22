@@ -9,6 +9,7 @@ describe('read_config', () => {
 		expect(read_config(make_wiki_root())).toEqual({
 			include: ['**/*.md'],
 			exclude: [],
+			pfm: [],
 			index_location: 'cache',
 			check_disable: [],
 			config_path: null,
@@ -22,6 +23,7 @@ describe('read_config', () => {
 			[
 				'include = ["docs/**/*.md", "adr/*.md"]',
 				'exclude = ["docs/archive/**"]',
+				'pfm = ["docs/posts/*.md"]',
 				'[index]',
 				'location = "local"',
 				'[check]',
@@ -32,6 +34,7 @@ describe('read_config', () => {
 		expect(read_config(root)).toEqual({
 			include: ['docs/**/*.md', 'adr/*.md'],
 			exclude: ['docs/archive/**'],
+			pfm: ['docs/posts/*.md'],
 			index_location: 'local',
 			check_disable: ['net-growth'],
 			config_path: join(root, 'wiki0.toml'),
@@ -41,6 +44,7 @@ describe('read_config', () => {
 	it.each([
 		['include = ["../other/**"]', /inside the project/u],
 		['include = ["/etc/**"]', /inside the project/u],
+		['pfm = true', /array of strings/u],
 		['include = "docs"', /array of strings/u],
 		['[index]\nlocation = "remote"', /cache" or "local/u],
 		['include = [', /Invalid wiki0.toml/u],
