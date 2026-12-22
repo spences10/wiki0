@@ -243,6 +243,36 @@
 	cursor: help;
 }
 
+.prose .wiki0-callout {
+	border-inline-start: 3px solid var(--signal);
+	padding: 0.75rem 1rem;
+	background: var(--muted);
+	border-radius: var(--radius-sm);
+}
+
+.prose .wiki0-callout > strong:first-child {
+	text-transform: capitalize;
+}
+
+.prose .wiki0-callout > :last-child {
+	margin-bottom: 0;
+}
+
+.prose .wiki0-callout[data-kind='warning'] {
+	border-color: var(--warning);
+}
+
+.prose .wiki0-callout[data-kind='danger'] {
+	border-color: var(--destructive);
+}
+
+.prose .wiki0-status {
+	border-radius: var(--radius-sm);
+	padding: 0.125em 0.5em;
+	background: var(--muted);
+	font-weight: 600;
+}
+
 /* Lines a search hit or line link points at */
 .prose :where([data-highlighted]) {
 	background: color-mix(in oklab, var(--signal) 9%, transparent);

@@ -102,20 +102,13 @@
 
 	const rendered = $derived.by(() => {
 		if (!loaded || !app.meta) return null;
-		return render_document(
-			{
-				path: loaded.path,
-				markdown: loaded.document.markdown,
-				body_start_line: loaded.document.body_start_line,
-			},
-			{
-				links: loaded.links,
-				headings: summary?.headings ?? [],
-				documents: app.paths,
-				wikilink_pattern_source: app.meta.wikilink_pattern_source,
-				highlight: loaded.highlight,
-			},
-		);
+		return render_document(loaded.document, {
+			links: loaded.links,
+			headings: summary?.headings ?? [],
+			documents: app.paths,
+			wikilink_pattern_source: app.meta.wikilink_pattern_source,
+			highlight: loaded.highlight,
+		});
 	});
 
 	// Links to this document, one row per linking document.
@@ -137,7 +130,10 @@
 	});
 
 	const segments = $derived(loaded?.path.split('/') ?? []);
-	const is_markdown = $derived(loaded?.document.kind === 'markdown');
+	const is_markdown = $derived(
+		loaded?.document.kind === 'markdown' ||
+			loaded?.document.kind === 'pfm',
+	);
 
 	// Loads embedded images with the token, since <img src> can't
 	// send the Authorization header.

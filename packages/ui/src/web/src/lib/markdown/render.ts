@@ -1,17 +1,18 @@
-import type { DocumentHeading, DocumentLink } from '@wiki0/core';
+import type {
+	DocumentContent,
+	DocumentHeading,
+	DocumentLink,
+} from '@wiki0/core';
 import { Marked, type Token, type Tokens } from 'marked';
 import { render_code_block } from './code-block.js';
 import type { HighlightedCode } from './highlighter.js';
 import { escape_html } from './html.js';
+import { pfm_renderers } from './pfm.js';
 
-export type RenderInput = {
-	// The indexed path of the document being rendered.
-	path: string;
-	// Body text after the frontmatter and its first line in the file,
-	// from core's `read_document`.
-	markdown: string;
-	body_start_line: number;
-};
+export type RenderInput = Pick<
+	DocumentContent,
+	'path' | 'markdown' | 'body_start_line' | 'pfm_blocks'
+>;
 
 export type RenderContext = {
 	// Core's link records for this document, in source order.
@@ -173,6 +174,11 @@ export function render_document(
 			// Core stores every link it can resolve, so a link with no
 			// record is external or a website route.
 			if (external_href.test(href)) {
+				if (
+					input.pfm_blocks &&
+					!/^(?:https?:|mailto:|tel:|\/\/)/iu.test(href)
+				)
+					return inner;
 				return `<a href="${escape_html(href)}"${title_attribute} target="_blank" rel="noopener noreferrer">${inner}</a>`;
 			}
 			return `<span class="wiki0-route" title="${escape_html(`Site route: ${href}`)}">${inner}</span>`;
@@ -188,6 +194,8 @@ export function render_document(
 		alt: string,
 	): string {
 		if (!link) {
+			if (input.pfm_blocks && !/^https?:\/\//iu.test(href))
+				return escape_html(alt);
 			// The CSP allows remote images over https only; anything
 			// else becomes a link.
 			if (/^https:\/\//iu.test(href)) {
@@ -262,6 +270,7 @@ export function render_document(
 	}
 
 	const marked = new Marked({ gfm: true });
+	if (input.pfm_blocks) marked.use({ extensions: pfm_renderers });
 	marked.use({
 		extensions: [
 			{
@@ -341,13 +350,15 @@ export function render_document(
 		},
 	});
 
-	const tokens = marked.lexer(input.markdown);
 	const parts: string[] = [];
-	for (const current of blocks_with_lines(
-		tokens,
-		input.markdown,
-		input.body_start_line,
-	)) {
+	const blocks =
+		input.pfm_blocks ??
+		blocks_with_lines(
+			marked.lexer(input.markdown),
+			input.markdown,
+			input.body_start_line,
+		);
+	for (const current of blocks) {
 		if (
 			current.token.type === 'space' ||
 			current.token.type === 'def'
