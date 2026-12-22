@@ -13,8 +13,8 @@
 		"preview": "vp preview",
 		"prepare": "vp exec svelte-kit sync || echo ''",
 		"lint": "vp -C ../.. lint apps/wiki0-web/src",
-		"check": "vp exec svelte-kit sync && vp exec svelte-check --tsconfig ./tsconfig.json --tsgo-experimental-api",
-		"check:watch": "vp exec svelte-kit sync && vp exec svelte-check --tsconfig ./tsconfig.json --watch --tsgo-experimental-api",
+		"check": "vp exec svelte-kit sync && vp exec svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings",
+		"check:watch": "vp exec svelte-kit sync && vp exec svelte-check --tsconfig ./tsconfig.svelte.json --watch --fail-on-warnings",
 		"test": "pnpm run test:e2e",
 		"test:e2e": "vp build && playwright test",
 		"share-cards": "node scripts/generate-share-cards.ts"
@@ -29,6 +29,7 @@
 		"@resvg/resvg-js": "catalog:",
 		"@sveltejs/adapter-static": "catalog:",
 		"@sveltejs/kit": "catalog:",
+		"@sveltejs/ts-content-mapper": "catalog:",
 		"@sveltejs/vite-plugin-svelte": "catalog:",
 		"@tailwindcss/vite": "catalog:",
 		"@twinkleplop/bash": "catalog:",
@@ -38,7 +39,6 @@
 		"@types/d3-force": "catalog:",
 		"@types/d3-scale": "catalog:",
 		"@types/node": "catalog:",
-		"@typescript/native": "catalog:",
 		"bits-ui": "catalog:",
 		"clsx": "catalog:",
 		"d3-force": "catalog:",
@@ -52,7 +52,7 @@
 		"tailwind-variants": "catalog:",
 		"tailwindcss": "catalog:",
 		"tw-animate-css": "catalog:",
-		"typescript": "catalog:typescript6",
+		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vite-plus": "catalog:"
 	}
