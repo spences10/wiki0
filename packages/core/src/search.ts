@@ -796,18 +796,18 @@ export function find_indexed_path(
 ): string | null {
 	const clean = target.split('#')[0]?.trim() ?? '';
 	if (!clean) return null;
-	const with_extension = /\.[a-z0-9]+$/iu.test(clean)
-		? clean
-		: `${clean}.md`;
+	const paths = /\.[a-z0-9]+$/iu.test(clean)
+		? [clean]
+		: [clean + '.md', clean + '.svx', clean + '.pfm'];
 	const rows = db
 		.prepare('SELECT path, title, aliases FROM pages')
 		.all() as { path: string; title: string; aliases: string }[];
-	const exact = rows.find(
-		(row) => row.path === clean || row.path === with_extension,
-	);
-	if (exact) return exact.path;
+	if (rows.some((row) => row.path === clean)) return clean;
+	for (const path of paths) {
+		if (rows.some((row) => row.path === path)) return path;
+	}
 	const suffix = rows.filter((row) =>
-		row.path.endsWith(`/${with_extension}`),
+		paths.some((path) => row.path.endsWith('/' + path)),
 	);
 	if (suffix.length === 1) return suffix[0]?.path ?? null;
 	const name = clean.toLowerCase();

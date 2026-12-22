@@ -53,9 +53,10 @@ const value = 42;
 The second usage heading gets its own slug.
 `;
 
-async function render_fixture(path = 'docs/guide.md') {
+async function render_fixture(path = 'docs/guide.md', pfm?: string) {
 	const root = make_temp_dir('wiki0-ui-render-');
-	write_file(root, 'wiki0.toml', '');
+	write_file(root, 'wiki0.toml', 'include = ["**/*.md", "**/*.svx"]');
+	if (pfm) write_file(root, path, pfm);
 	write_file(root, 'docs/guide.md', guide);
 	write_file(
 		root,
@@ -76,24 +77,85 @@ async function render_fixture(path = 'docs/guide.md') {
 	const headings =
 		documents.find((summary) => summary.path === path)?.headings ??
 		[];
-	const result = render_document(
-		{
-			path,
-			markdown: document.markdown,
-			body_start_line: document.body_start_line,
-		},
-		{
-			links,
-			headings,
-			documents: new Set(documents.map((summary) => summary.path)),
-			wikilink_pattern_source,
-			highlight: highlight_code,
-		},
-	);
+	const result = render_document(document, {
+		links,
+		headings,
+		documents: new Set(documents.map((summary) => summary.path)),
+		wikilink_pattern_source,
+		highlight: highlight_code,
+	});
 	return { ...result, document, links, headings };
 }
 
 describe('render_document', () => {
+	it('renders PFM directives and uses indexed links and source positions', async () => {
+		const { html, unmatched } = await render_fixture(
+			'docs/index.svx',
+			[
+				'# *Guide*',
+				'',
+				'Press :key[Enter] _now_ :status[Ready]',
+				'',
+				':::callout(kind=tip)',
+				'Read [[setup|this]] and [install](setup.md#install).',
+				':::',
+				'',
+				'::progress(value=3, max=5, label="Steps")',
+				'',
+				'| Doc |',
+				'| --- |',
+				'| [guide](guide.md) |',
+				'',
+				'- [x] Done',
+				'  - Read [[setup]]',
+				'- *Follow* [guide](guide.md)',
+				'',
+				'```ts',
+				'const x = 1;',
+				'```',
+			].join('\n'),
+		);
+		expect(unmatched).toEqual([]);
+		expect(html).toContain('id="guide"');
+		expect(html).toContain('<strong>Guide</strong>');
+		expect(html).toContain('<kbd>Enter</kbd> <em>now</em>');
+		expect(html).toContain('class="wiki0-status">Ready');
+		expect(html).toContain(
+			'<aside data-line="5" data-end-line="7" class="wiki0-callout" data-kind="tip"',
+		);
+		expect(html).toContain(
+			'href="/docs/docs/setup.md" data-wiki0-link>this',
+		);
+		expect(html).toContain('href="/docs/docs/setup.md#install"');
+		expect(html).toContain('<progress value="3" max="5">');
+		expect(html).toContain('<table');
+		expect(html).toContain('type="checkbox"');
+		expect(html).toContain('<pre');
+	});
+
+	it('never runs PFM source, component tags or directive arguments as HTML', async () => {
+		const { html } = await render_fixture(
+			'docs/literal.svx',
+			[
+				'<script>alert(1)</script>',
+				'<Widget />',
+				'',
+				'{danger()}',
+				'',
+				'::unknown[hello]',
+				'',
+				'[click](javascript:alert(1))',
+				'',
+				'::progress(value=1, label="<img src=x>")',
+			].join('\n'),
+		);
+		expect(html).not.toMatch(
+			/<script|<Widget|<img|href="javascript:/iu,
+		);
+		expect(html).toContain('&lt;script&gt;');
+		expect(html).toContain('{danger()}');
+		expect(html).toContain('::unknown[hello]');
+	});
 	it('matches every link record core extracted', async () => {
 		const { unmatched, links } = await render_fixture();
 		expect(links.length).toBeGreaterThan(10);

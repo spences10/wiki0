@@ -21,6 +21,26 @@ type: reference
 - `.txt`, `.pdf` and `.docx` are indexed when an include pattern
   matches them; their text is split into plain chunks.
 
+## Penguin-Flavoured Markdown
+
+To index mdsvex files, add their extensions to the top-level `include`
+list in `wiki0.toml`. Included `.svx` and `.pfm` files use
+Penguin-Flavoured Markdown (PFM). The optional `pfm` list selects
+ordinary Markdown files that also use PFM. It does not add files to
+the index.
+
+```toml
+include = ["**/*.md", "**/*.svx", "**/*.pfm"]
+pfm = ["posts/**/*.md"]
+```
+
+Run `wiki0 index` after changing the configuration. Here, `*word*` is
+bold in `posts/intro.md` and italic in `README.md`. The local browser
+renders `:key` and `:status` labels, `::progress` bars and
+`:::callout` containers. It displays Svelte and HTML as source rather
+than running them. Search and `show` cite the original lines. Code:
+`packages/core/src/pfm.ts`.
+
 ## Chunks
 
 A chunk is the unit search returns and `show` reads.

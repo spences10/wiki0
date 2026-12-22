@@ -1,14 +1,15 @@
-import {
-	open_index_or_throw,
-	resolve_project_root,
-} from './storage.js';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { estimate_tokens } from './chunks.js';
 import { link_issues } from './lint.js';
 import { parse_markdown } from './markdown.js';
+import { pfm_blocks } from './pfm.js';
 import { find_indexed_path } from './search.js';
+import {
+	open_index_or_throw,
+	resolve_project_root,
+} from './storage.js';
 import type {
 	ChunkSummary,
 	DocumentContent,
@@ -187,7 +188,7 @@ export function read_document(
 		);
 	}
 	// Non-Markdown documents return their extracted text from the index.
-	if (page.kind !== 'markdown') {
+	if (page.kind !== 'markdown' && page.kind !== 'pfm') {
 		return {
 			...document_fields(page),
 			source: page.body,
@@ -209,11 +210,15 @@ export function read_document(
 		if (block) markdown = source.slice(block[0].length);
 	}
 	const prefix = source.slice(0, source.length - markdown.length);
+	const body_start_line = prefix.split('\n').length;
 	return {
 		...document_fields(page),
 		source,
 		markdown,
-		body_start_line: prefix.split('\n').length,
+		body_start_line,
+		...(page.kind === 'pfm'
+			? { pfm_blocks: pfm_blocks(markdown, body_start_line - 1) }
+			: {}),
 		frontmatter,
 		warnings,
 	};

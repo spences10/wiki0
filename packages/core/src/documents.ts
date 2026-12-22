@@ -1,6 +1,6 @@
 import mammoth from 'mammoth';
 import { readFile, stat } from 'node:fs/promises';
-import { basename, extname, resolve } from 'node:path';
+import { basename, extname, matchesGlob, resolve } from 'node:path';
 import { PDFParse } from 'pdf-parse';
 import {
 	page_title_from_markdown,
@@ -9,6 +9,7 @@ import {
 
 export type ParsedDocumentKind =
 	| 'markdown'
+	| 'pfm'
 	| 'text'
 	| 'pdf'
 	| 'docx'
@@ -58,8 +59,8 @@ export async function parse_document(
 		};
 	}
 
-	if (kind === 'markdown')
-		return parse_markdown_document(source_path);
+	if (kind === 'markdown' || kind === 'pfm')
+		return parse_markdown_document(source_path, kind);
 	if (kind === 'text') return parse_text_document(source_path);
 	if (kind === 'pdf') return parse_pdf_document(source_path);
 	if (kind === 'docx') return parse_docx_document(source_path);
@@ -72,10 +73,14 @@ export async function parse_document(
 
 export function document_kind(
 	source_path: string,
+	pfm: string[] = [],
 ): ParsedDocumentKind {
 	const extension = extname(source_path).toLowerCase();
+	if (extension === '.svx' || extension === '.pfm') return 'pfm';
 	if (extension === '.md' || extension === '.markdown')
-		return 'markdown';
+		return pfm.some((glob) => matchesGlob(source_path, glob))
+			? 'pfm'
+			: 'markdown';
 	if (extension === '.txt') return 'text';
 	if (extension === '.pdf') return 'pdf';
 	if (extension === '.docx') return 'docx';
@@ -84,12 +89,13 @@ export function document_kind(
 
 async function parse_markdown_document(
 	source_path: string,
+	kind: 'markdown' | 'pfm',
 ): Promise<ParsedDocument> {
 	const text = await readFile(source_path, 'utf-8');
 	const parsed = parse_markdown(text);
 	return {
 		source_path,
-		kind: 'markdown',
+		kind,
 		title: page_title_from_markdown(text, basename(source_path)),
 		text: normalize_text(parsed.content),
 		metadata: {

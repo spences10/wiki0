@@ -9,6 +9,7 @@ export type IndexLocationSetting = 'cache' | 'local';
 export type Wiki0Config = {
 	include: string[];
 	exclude: string[];
+	pfm: string[];
 	index_location: IndexLocationSetting;
 	// `wiki0 check` rules to skip, from `[check] disable`.
 	check_disable: string[];
@@ -23,6 +24,7 @@ export function read_config(root: string): Wiki0Config {
 		return {
 			include: default_include,
 			exclude: [],
+			pfm: [],
 			index_location: 'cache',
 			check_disable: [],
 			config_path: null,
@@ -66,6 +68,7 @@ export function read_config(root: string): Wiki0Config {
 	return {
 		include: read_globs(data.include, 'include') ?? default_include,
 		exclude: read_globs(data.exclude, 'exclude') ?? [],
+		pfm: read_globs(data.pfm, 'pfm') ?? [],
 		index_location: location,
 		check_disable: disable,
 		config_path: config_path,

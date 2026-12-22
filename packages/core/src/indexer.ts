@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import {
-	chunk_markdown,
+	chunk_blocks,
 	chunk_plain_text,
+	lex_blocks,
 	type DocumentChunk,
 } from './chunks.js';
 import { read_config } from './config.js';
@@ -18,13 +19,14 @@ import {
 	type HeaderLifecycle,
 } from './lifecycle.js';
 import {
-	extract_anchors,
-	extract_links,
+	anchors_from_blocks,
 	link_resolver,
+	links_from_blocks,
 	type Anchor,
 	type ExtractedLink,
 } from './links.js';
 import { parse_markdown } from './markdown.js';
+import { pfm_blocks } from './pfm.js';
 import { index_schema_version } from './schema.js';
 import {
 	open_index,
@@ -81,6 +83,7 @@ export async function index_wiki(root = '.'): Promise<IndexResult> {
 			project_root,
 			path,
 			warnings,
+			config.pfm,
 		);
 		if (document) documents.push(document);
 	}
@@ -250,8 +253,9 @@ async function read_project_document(
 	root: string,
 	path: string,
 	warnings: string[],
+	pfm: string[],
 ): Promise<IndexedDocument | null> {
-	const kind = document_kind(path);
+	const kind = document_kind(path, pfm);
 	if (kind === 'unsupported') {
 		warnings.push(`${path}: unsupported file type, skipped`);
 		return null;
@@ -264,7 +268,7 @@ async function read_project_document(
 	const modified_at = statSync(absolute_path).mtime.toISOString();
 	const fallback_title = basename(path, extname(path));
 
-	if (kind === 'markdown') {
+	if (kind === 'markdown' || kind === 'pfm') {
 		const source = bytes.toString('utf-8').replace(/\r\n?/gu, '\n');
 		let frontmatter: WikiFrontmatter = {};
 		let content = source;
@@ -278,14 +282,17 @@ async function read_project_document(
 			if (block) content = source.slice(block[0].length);
 		}
 		const line_offset = count_lines_before(source, content);
-		const chunks_without_title = chunk_markdown(
-			content,
-			'',
-			line_offset,
-		);
+		const blocks =
+			kind === 'pfm'
+				? pfm_blocks(content, line_offset)
+				: lex_blocks(content, line_offset);
+		const anchors = anchors_from_blocks(blocks);
 		const title =
 			string_value(frontmatter.title) ??
-			first_h1(chunks_without_title) ??
+			(kind === 'pfm'
+				? anchors.find((a) => a.kind === 'heading' && a.depth === 1)
+						?.text
+				: first_h1(chunk_blocks(content, '', line_offset, blocks))) ??
 			fallback_title;
 		const header = read_header_lifecycle(content, line_offset);
 		const meta = document_meta(frontmatter);
@@ -299,9 +306,9 @@ async function read_project_document(
 			modified_at,
 			line_count: source.split('\n').length,
 			meta,
-			chunks: chunk_markdown(content, title, line_offset),
-			links: extract_links(content, line_offset, frontmatter),
-			anchors: extract_anchors(content, line_offset),
+			chunks: chunk_blocks(content, title, line_offset, blocks),
+			links: links_from_blocks(blocks, frontmatter),
+			anchors,
 			header,
 		};
 	}
@@ -432,10 +439,10 @@ function set_meta(
 export function index_status(root = '.'): IndexStatus {
 	const project_root = resolve_project_root(root);
 	const db_path = resolve_index(project_root).index_path;
-	const file_paths = list_project_files(
-		project_root,
-		read_config(project_root),
-	).filter((path) => document_kind(path) !== 'unsupported');
+	const config = read_config(project_root);
+	const file_paths = list_project_files(project_root, config).filter(
+		(path) => document_kind(path) !== 'unsupported',
+	);
 	const db = open_index_readonly(project_root);
 	if (!db) {
 		return {
@@ -470,11 +477,14 @@ export function index_status(root = '.'): IndexStatus {
 	);
 	const indexed_hashes = new Map(
 		(
-			db.prepare('SELECT path, content_hash FROM pages').all() as {
+			db
+				.prepare('SELECT path, kind, content_hash FROM pages')
+				.all() as {
 				path: string;
 				content_hash: string;
+				kind: string;
 			}[]
-		).map((row) => [row.path, row.content_hash]),
+		).map((row) => [row.path, row]),
 	);
 	db.close();
 
@@ -503,7 +513,11 @@ export function index_status(root = '.'): IndexStatus {
 		const current_hash = createHash('sha256')
 			.update(readFileSync(join(project_root, path)))
 			.digest('hex');
-		if (current_hash !== indexed_hash) changes.modified.push(path);
+		if (
+			current_hash !== indexed_hash.content_hash ||
+			document_kind(path, config.pfm) !== indexed_hash.kind
+		)
+			changes.modified.push(path);
 	}
 	if (changes.new.length > 0) reasons.push('new-pages');
 	if (changes.modified.length > 0) reasons.push('modified-pages');

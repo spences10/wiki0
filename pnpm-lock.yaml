@@ -201,6 +201,9 @@ catalogs:
     '@lucide/svelte':
       specifier: ^1.61.0
       version: 1.94.0
+    '@mdsvex/parse':
+      specifier: ^1.2.0
+      version: 1.2.0
     '@playwright/test':
       specifier: ^1.64.0
       version: 1.66.1
@@ -548,6 +551,9 @@ importers:
 
   packages/core:
     dependencies:
+      '@mdsvex/parse':
+        specifier: 'catalog:'
+        version: 1.2.0
       github-slugger:
         specifier: 'catalog:'
         version: 2.0.0
@@ -922,6 +928,9 @@ packages:
   '@manypkg/tools@2.1.2':
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
+
+  '@mdsvex/parse@1.2.0':
+    resolution: {integrity: sha512-I9OrivpH9aGrLVC+Psnb+YURockep6E47LmgHZ+OtPOfujHkt+gmCw25ceuDsn2dfZgZDDOI1NyoZaqJR2bCGA==}
 
   '@napi-rs/canvas-android-arm64@0.1.80':
     resolution: {integrity: sha512-sk7xhN/MoXeuExlggf91pNziBxLPVUqF2CAVnB57KLG/pz7+U5TKG8eXdc3pm0d7Od0WreB6ZKLj37sX9muGOQ==}
@@ -3039,6 +3048,8 @@ snapshots:
       jju: 1.4.0
       tinyglobby: 0.2.17
       yaml: 2.9.1
+
+  '@mdsvex/parse@1.2.0': {}
 
   '@napi-rs/canvas-android-arm64@0.1.80':
     optional: true

@@ -73,15 +73,40 @@ export function extract_links(
 	line_offset = 0,
 	frontmatter: WikiFrontmatter = {},
 ): ExtractedLink[] {
+	return links_from_blocks(
+		lex_blocks(content, line_offset),
+		frontmatter,
+	);
+}
+
+export function links_from_blocks(
+	blocks: Block[],
+	frontmatter: WikiFrontmatter,
+): ExtractedLink[] {
 	const links: ExtractedLink[] = frontmatter_links(frontmatter);
-	for (const block of lex_blocks(content, line_offset)) {
+	for (const block of blocks) {
 		if (block.token.type === 'code') continue;
 		const locate = line_locator(block);
 		walk_inline(block.token, (token) => {
-			if (token.type === 'link' && !token.raw.startsWith('<')) {
+			const line = () =>
+				'source_line' in token
+					? token.source_line
+					: locate(token.raw);
+			if (token.type === 'wikilink') {
+				links.push({
+					kind: token.embed ? 'embed' : 'wikilink',
+					line: line(),
+					raw: token.raw,
+					target: token.target,
+					alias: token.alias,
+				});
+			} else if (
+				token.type === 'link' &&
+				!token.raw.startsWith('<')
+			) {
 				links.push({
 					kind: 'markdown',
-					line: locate(token.raw),
+					line: line(),
 					raw: token.raw,
 					target: token.href,
 					alias: null,
@@ -89,7 +114,7 @@ export function extract_links(
 			} else if (token.type === 'image') {
 				links.push({
 					kind: 'embed',
-					line: locate(token.raw),
+					line: line(),
 					raw: token.raw,
 					target: token.href,
 					alias: null,
@@ -143,9 +168,13 @@ export function extract_anchors(
 	content: string,
 	line_offset = 0,
 ): Anchor[] {
+	return anchors_from_blocks(lex_blocks(content, line_offset));
+}
+
+export function anchors_from_blocks(blocks: Block[]): Anchor[] {
 	const slugger = new GithubSlugger();
 	const anchors: Anchor[] = [];
-	for (const block of lex_blocks(content, line_offset)) {
+	for (const block of blocks) {
 		if (block.token.type === 'heading') {
 			const text = heading_text(
 				block.token as Parameters<typeof heading_text>[0],
@@ -240,7 +269,12 @@ export function link_resolver(
 		path: string,
 	): { path: string; quality: MatchQuality } | null {
 		const candidates = [path];
-		if (!posix.extname(path)) candidates.push(`${path}.md`);
+		if (!posix.extname(path)) {
+			candidates.push(`${path}.md`);
+			for (const ext of ['.svx', '.pfm']) {
+				if (by_path.has(path + ext)) candidates.push(path + ext);
+			}
+		}
 		for (const candidate of candidates) {
 			if (files.has(candidate))
 				return { path: candidate, quality: 'exact' };
@@ -380,24 +414,27 @@ export function link_resolver(
 				target: link.target,
 			});
 		}
-		const with_extension = posix.extname(name) ? name : `${name}.md`;
-		if (files.has(with_extension)) {
-			return resolve_fragment(
-				link,
-				with_extension,
-				'exact',
-				fragment,
-			);
-		}
+		const paths = posix.extname(name)
+			? [name]
+			: [name + '.md', name + '.svx', name + '.pfm'];
+		// Only consider the new extensions if they were opted into the index.
+		const matches = (path: string, index: number) =>
+			index === 0 ? files.has(path) : by_path.has(path);
+		const exact = paths.find(matches);
+		if (exact)
+			return resolve_fragment(link, exact, 'exact', fragment);
 		const suffix = [...files].filter((path) =>
-			path.endsWith(`/${with_extension}`),
+			paths.some(
+				(candidate, index) =>
+					path.endsWith('/' + candidate) && matches(path, index),
+			),
 		);
 		const by_name = names.get(name.toLowerCase()) ?? [];
 		const candidates = [...new Set([...suffix, ...by_name])];
 		if (candidates.length === 0) {
-			const insensitive = files_lower.get(
-				with_extension.toLowerCase(),
-			);
+			const insensitive = paths
+				.map((path) => files_lower.get(path.toLowerCase()))
+				.find((path, index) => path && matches(path, index));
 			if (insensitive) {
 				return resolve_fragment(
 					link,

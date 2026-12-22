@@ -236,6 +236,8 @@ export type ChunkSummary = {
 };
 
 export type DocumentContent = {
+	// PFM is parsed on the server, never compiled as Svelte.
+	pfm_blocks?: import('./chunks.js').Block[];
 	path: string;
 	title: string;
 	kind: string;
