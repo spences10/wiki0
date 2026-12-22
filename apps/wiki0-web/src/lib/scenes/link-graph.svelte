@@ -118,8 +118,8 @@
 				<Svg>
 					<g>
 						{#each edges as edge, index (index)}
-							{@const from = by_id.get(edge.from)}
-							{@const to = by_id.get(edge.to)}
+							{const from = $derived(by_id.get(edge.from))}
+							{const to = $derived(by_id.get(edge.to))}
 							{#if from && to}
 								<line
 									class={[
@@ -143,8 +143,8 @@
 					</g>
 					<g>
 						{#each nodes as node (node.id)}
-							{@const is_current = node.id === current}
-							{@const is_old = node.id === superseded}
+							{const is_current = $derived(node.id === current)}
+							{const is_old = $derived(node.id === superseded)}
 							<g
 								class={['node', lit && !lit.has(node.id) && 'is-dim']}
 								style:--wave={wave(node.id)}

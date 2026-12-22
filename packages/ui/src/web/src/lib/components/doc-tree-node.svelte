@@ -29,10 +29,11 @@
 </script>
 
 {#if node.kind === 'document'}
-	{@const document = node.document}
-	{@const superseded =
+	{const document = $derived(node.document)}
+	{const superseded = $derived(
 		document.superseded_by !== null ||
-		document.status === 'superseded'}
+			document.status === 'superseded',
+	)}
 	<Sidebar.MenuItem>
 		<Sidebar.MenuButton
 			isActive={active_path === node.path}

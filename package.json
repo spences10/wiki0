@@ -28,7 +28,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "pnpm --filter \"./packages/*\" run build:self && pnpm --filter wiki0-web run build",
-		"check": "pnpm --filter \"./packages/*\" run build:self && vp check && pnpm --filter \"./packages/*\" run check:self && pnpm --filter wiki0-web run check",
+		"check": "pnpm --filter \"./packages/*\" run build:self && vp check --deny-warnings && pnpm --filter \"./packages/*\" run check:self && pnpm --filter wiki0-web run check",
 		"check:fix": "vp check --fix",
 		"dev": "pnpm --filter wiki0-web run dev",
 		"dev:web": "pnpm --filter wiki0-web run dev",

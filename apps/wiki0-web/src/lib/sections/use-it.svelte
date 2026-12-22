@@ -82,7 +82,7 @@
 			<div class="panels">
 				<Tabs.Content value="agent">
 					{#snippet child({ props })}
-						{@const { hidden, ...rest } = props}
+						{const { hidden, ...rest } = $derived(props)}
 						<div {...rest} class="panel" inert={Boolean(hidden)}>
 							<ul class="grid gap-2">
 								{#each prompts as prompt (prompt)}
@@ -99,7 +99,7 @@
 				</Tabs.Content>
 				<Tabs.Content value="cli">
 					{#snippet child({ props })}
-						{@const { hidden, ...rest } = props}
+						{const { hidden, ...rest } = $derived(props)}
 						<div {...rest} class="panel" inert={Boolean(hidden)}>
 							{@render code_block(cli, 'Copy commands')}
 						</div>
@@ -107,7 +107,7 @@
 				</Tabs.Content>
 				<Tabs.Content value="mcp">
 					{#snippet child({ props })}
-						{@const { hidden, ...rest } = props}
+						{const { hidden, ...rest } = $derived(props)}
 						<div
 							{...rest}
 							class="panel grid gap-3"

@@ -268,8 +268,10 @@
 	</div>
 {:else}
 	<div
-		class="grid gap-10 px-6 py-8 lg:px-10 xl:grid-cols-[minmax(0,1fr)_16rem]"
-		class:opacity-60={loading}
+		class={[
+			'grid gap-10 px-6 py-8 lg:px-10 xl:grid-cols-[minmax(0,1fr)_16rem]',
+			loading && 'opacity-60',
+		]}
 	>
 		<div class="min-w-0">
 			<header class="mx-auto mb-8 max-w-184 space-y-3">

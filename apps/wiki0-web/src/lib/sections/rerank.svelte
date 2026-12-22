@@ -115,8 +115,8 @@
 
 			<ol class="list" aria-label="Search results">
 				{#each ordered as row, index (row.citation)}
-					{@const is_fallen = row === fallen}
-					{@const is_risen = row === risen}
+					{const is_fallen = $derived(row === fallen)}
+					{const is_risen = $derived(row === risen)}
 					<li animate:flip={{ duration: 900, easing: cubicInOut }}>
 						<button
 							type="button"

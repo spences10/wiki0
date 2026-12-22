@@ -34,7 +34,7 @@
 	},
 	"scripts": {
 		"build:self": "vp build && vp exec tsc -p tsconfig.build.json && chmod +x dist/bin.js",
-		"check:self": "vp exec tsc --noEmit -p tsconfig.json && vp exec tsc -p src/web/tsconfig.test.json && vp exec svelte-check --tsconfig src/web/tsconfig.json --tsgo-experimental-api",
+		"check:self": "vp exec tsc --noEmit -p tsconfig.json && vp exec tsc -p src/web/tsconfig.test.json && vp exec svelte-check --tsconfig src/web/tsconfig.svelte.json --fail-on-warnings",
 		"dev:web": "vp dev",
 		"test:self": "vp test"
 	},
@@ -45,6 +45,7 @@
 		"@fontsource-variable/martian-mono": "catalog:",
 		"@fontsource-variable/mona-sans": "catalog:",
 		"@lucide/svelte": "catalog:",
+		"@sveltejs/ts-content-mapper": "catalog:",
 		"@sveltejs/vite-plugin-svelte": "catalog:",
 		"@tailwindcss/typography": "catalog:",
 		"@tailwindcss/vite": "catalog:",
@@ -73,7 +74,6 @@
 		"@types/d3-force": "catalog:",
 		"@types/d3-scale": "catalog:",
 		"@types/node": "catalog:",
-		"@typescript/native": "catalog:",
 		"bits-ui": "catalog:",
 		"clsx": "catalog:",
 		"d3-force": "catalog:",
@@ -87,7 +87,7 @@
 		"tailwind-variants": "catalog:",
 		"tailwindcss": "catalog:",
 		"tw-animate-css": "catalog:",
-		"typescript": "catalog:typescript6",
+		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",
 		"vitest": "catalog:"
