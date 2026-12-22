@@ -43,7 +43,6 @@ the PNG when the headline, the cited section in
 - svelte-check with the TypeScript 7 native checker
 - Vitest + Playwright for tests
 - Tailwind CSS via the Vite plugin
-- mdsvex for Markdown/Svelte content
 
 ## Notes
 
