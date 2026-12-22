@@ -51,7 +51,7 @@
 		>
 			<ol class="file font-mono" style:--focus="{focus}%">
 				{#each lines as text, index (index)}
-					{@const number = index + 1}
+					{const number = $derived(index + 1)}
 					<li
 						class={[number >= start && number <= end && 'is-cited']}
 					>

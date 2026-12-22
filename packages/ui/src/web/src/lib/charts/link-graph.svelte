@@ -173,7 +173,7 @@
 					{#snippet children({ nodes, linkPositions })}
 						<g class="links">
 							{#each linkPositions as position, index (index)}
-								{@const link = data.links[index]}
+								{const link = $derived(data.links[index])}
 								<line
 									x1={position.x1}
 									y1={position.y1}

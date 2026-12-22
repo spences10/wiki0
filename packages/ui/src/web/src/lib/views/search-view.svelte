@@ -97,7 +97,7 @@
 			</Alert.Root>
 		{/each}
 
-		<ol class="space-y-4" class:opacity-60={loading}>
+		<ol class={['space-y-4', loading && 'opacity-60']}>
 			{#each response.results as hit, index (hit.citation)}
 				<li>
 					<Card.Root class="gap-3 py-4">

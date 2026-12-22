@@ -86,7 +86,7 @@
 				/>{/each}
 		</div>
 	{:else}
-		{@const index = status.status}
+		{const index = $derived(status.status)}
 		{#if index.stale}
 			<Alert.Root class="border-warning/40 bg-warning/5">
 				<TriangleAlertIcon class="text-warning!" />
