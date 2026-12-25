@@ -335,7 +335,7 @@ catalogs:
       version: 1.13.1
     marked:
       specifier: ^18.1.1
-      version: 18.4.2
+      version: 18.4.4
     pdf-parse:
       specifier: ^2.4.5
       version: 2.4.5
@@ -558,7 +558,7 @@ importers:
         version: 1.13.1
       marked:
         specifier: 'catalog:'
-        version: 18.4.2
+        version: 18.4.4
       pdf-parse:
         specifier: 'catalog:'
         version: 2.4.5
@@ -732,7 +732,7 @@ importers:
         version: 2.17.1(svelte@5.63.0)
       marked:
         specifier: 'catalog:'
-        version: 18.4.2
+        version: 18.4.4
       shadcn-svelte:
         specifier: 'catalog:'
         version: 1.8.2(svelte@5.63.0)
@@ -2409,8 +2409,8 @@ packages:
     engines: {node: '>=12.0.0'}
     hasBin: true
 
-  marked@18.4.2:
-    resolution: {integrity: sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ==}
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -4158,7 +4158,7 @@ snapshots:
       underscore: 1.13.8
       xmlbuilder: 10.1.1
 
-  marked@18.4.2: {}
+  marked@18.4.4: {}
 
   memoize@10.2.0:
     dependencies:
