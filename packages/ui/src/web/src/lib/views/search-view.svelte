@@ -141,14 +141,21 @@
 							<p
 								class="text-sm leading-relaxed text-muted-foreground"
 							>
-								{#each snippet_parts(hit.snippet, hit.match_ranges) as part, part_index (part_index)}
+								{#each
+									snippet_parts(
+										hit.snippet,
+										hit.match_ranges,
+									) as part, part_index (part_index)
+								}
 									{#if part.match}
 										<mark
 											class="rounded-sm bg-signal/20 px-0.5 text-foreground"
 										>
 											{part.text}
 										</mark>
-									{:else}{part.text}{/if}
+									{:else}
+										{part.text}
+									{/if}
 								{/each}
 							</p>
 							{#if hit.superseded_by}

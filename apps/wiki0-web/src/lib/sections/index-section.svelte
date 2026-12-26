@@ -45,11 +45,11 @@
 <Section id="index" title="It indexes the docs you already have">
 	{#snippet copy()}
 		<p>
-			<code class="font-mono text-[0.9em]">wiki0 index</code> splits each
-			Markdown file at its headings into sections that keep their exact
-			line ranges. Frontmatter such as status and supersedes becomes data
-			search can use. Nothing is written to your repo; the index lives in
-			your user cache.
+			<code class="font-mono text-[0.9em]">wiki0 index</code> splits
+			each Markdown file at its headings into sections that keep their
+			exact line ranges. Frontmatter such as status and supersedes
+			becomes data search can use. Nothing is written to your repo;
+			the index lives in your user cache.
 		</p>
 	{/snippet}
 
@@ -88,7 +88,12 @@
 						<span>{chunk.heading}, {chunk.tokens} tokens</span>
 					</p>
 					<ol>
-						{#each numbered(chunk.start_line, chunk.end_line) as line (line.number)}
+						{#each
+							numbered(
+								chunk.start_line,
+								chunk.end_line,
+							) as line (line.number)
+						}
 							<li>
 								<span class="number">{line.number}</span>
 								<span class="text">{line.text || ' '}</span>
@@ -116,9 +121,9 @@
 
 	<figure class="skyline-scene">
 		<figcaption class="mb-4 max-w-2xl text-muted-foreground">
-			Every section of the {skyline.paths.length} largest documents in this
-			repo, as tall as its tokens. Search returns one of these, not the
-			whole row.
+			Every section of the {skyline.paths.length} largest documents in
+			this repo, as tall as its tokens. Search returns one of these,
+			not the whole row.
 		</figcaption>
 		<div class="skyline" data-seen={rise.seen} {@attach rise.attach}>
 			<ChartBox

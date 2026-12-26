@@ -63,7 +63,28 @@
 		<Skeleton class="h-64" />
 	{:else}
 		<div class="grid gap-4 sm:grid-cols-3">
-			{#each [{ key: 'error', label: 'Errors', note: 'fail wiki0 lint', class: 'text-destructive' }, { key: 'warning', label: 'Warnings', note: 'likely to break', class: 'text-warning' }, { key: 'info', label: 'Info', note: 'never fail lint', class: 'text-muted-foreground' }] as const as tile (tile.key)}
+			{#each
+				[
+					{
+						key: 'error',
+						label: 'Errors',
+						note: 'fail wiki0 lint',
+						class: 'text-destructive',
+					},
+					{
+						key: 'warning',
+						label: 'Warnings',
+						note: 'likely to break',
+						class: 'text-warning',
+					},
+					{
+						key: 'info',
+						label: 'Info',
+						note: 'never fail lint',
+						class: 'text-muted-foreground',
+					},
+				] as const as tile (tile.key)
+			}
 				<Card.Root class="gap-1 py-4">
 					<Card.Header class="px-5">
 						<Card.Description>{tile.label}</Card.Description>
@@ -167,7 +188,9 @@
 										{#if issue.suggestions?.length}
 											<span class="text-muted-foreground">
 												Did you mean
-												{#each issue.suggestions as suggestion, suggestion_index (suggestion)}
+												{#each
+													issue.suggestions as suggestion, suggestion_index (suggestion)
+												}
 													{suggestion_index > 0 ? ', ' : ''}<code
 														class="font-mono text-xs"
 													>

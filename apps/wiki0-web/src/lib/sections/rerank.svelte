@@ -149,7 +149,9 @@
 											class="chips"
 											in:fade={{ duration: 300, delay: 600 }}
 										>
-											{#each multipliers(row) as part, chip (part.part)}
+											{#each
+												multipliers(row) as part, chip (part.part)
+											}
 												<span
 													class={[
 														'chip',
@@ -180,9 +182,8 @@
 											class="superseded"
 											in:fly={{ x: 12, duration: 400, delay: 900 }}
 										>
-											superseded by {file_name(
-												row.superseded_by ?? '',
-											)}
+											superseded by
+											{file_name(row.superseded_by ?? '')}
 										</span>
 									{/if}
 								</span>

@@ -31,14 +31,14 @@
 <Section id="cite" title="Agents read the cited lines">
 	{#snippet copy()}
 		<p>
-			Each result is a citation: <code
-				class="font-mono text-[0.9em] break-all"
-			>
+			Each result is a citation:
+			<code class="font-mono text-[0.9em] break-all">
 				{show.citation}
-			</code>. <code class="font-mono text-[0.9em]">wiki0 show</code> returns
-			exactly those lines from the current file, within a token budget,
-			and says where to read next when a section runs long. You can check
-			every quote against the file.
+			</code>.
+			<code class="font-mono text-[0.9em]">wiki0 show</code> returns
+			exactly those lines from the current file, within a token
+			budget, and says where to read next when a section runs long.
+			You can check every quote against the file.
 		</p>
 	{/snippet}
 

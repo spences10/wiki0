@@ -81,9 +81,9 @@
 		</Alert.Root>
 	{:else if !status}
 		<div class="grid gap-4 md:grid-cols-4">
-			{#each [1, 2, 3, 4] as tile (tile)}<Skeleton
-					class="h-24"
-				/>{/each}
+			{#each [1, 2, 3, 4] as tile (tile)}
+				<Skeleton class="h-24" />
+			{/each}
 		</div>
 	{:else}
 		{const index = $derived(status.status)}
@@ -110,7 +110,9 @@
 									>
 										{#each paths as path (path)}
 											<li>
-												{#if name === 'deleted'}{path}{:else}
+												{#if name === 'deleted'}
+													{path}
+												{:else}
 													<a
 														href="/docs/{encode_doc_path(path)}"
 														class="hover:text-accent"
@@ -131,7 +133,32 @@
 		{/if}
 
 		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-			{#each [{ label: 'Documents', value: index.indexed_page_count, detail: `${index.page_count} in the project` }, { label: 'Chunks', value: chunk_count, detail: 'sections search returns' }, { label: 'Tokens', value: total_tokens.toLocaleString(), detail: chunk_count ? `${Math.round(total_tokens / chunk_count)} per chunk` : '' }, { label: 'Indexed', value: when(index.indexed_at), detail: `schema ${index.schema_version ?? '–'} · wiki0 ${index.package_version ?? '–'}` }] as tile (tile.label)}
+			{#each
+				[
+					{
+						label: 'Documents',
+						value: index.indexed_page_count,
+						detail: `${index.page_count} in the project`,
+					},
+					{
+						label: 'Chunks',
+						value: chunk_count,
+						detail: 'sections search returns',
+					},
+					{
+						label: 'Tokens',
+						value: total_tokens.toLocaleString(),
+						detail: chunk_count
+							? `${Math.round(total_tokens / chunk_count)} per chunk`
+							: '',
+					},
+					{
+						label: 'Indexed',
+						value: when(index.indexed_at),
+						detail: `schema ${index.schema_version ?? '–'} · wiki0 ${index.package_version ?? '–'}`,
+					},
+				] as tile (tile.label)
+			}
 				<Card.Root class="gap-1 py-4">
 					<Card.Header class="px-5">
 						<Card.Description>{tile.label}</Card.Description>
@@ -149,9 +176,9 @@
 		<Card.Root>
 			<Card.Header>
 				<Card.Title class="flex items-center gap-2">
-					{#if !index.stale}<CircleCheckIcon
-							class="size-4 text-chart-3"
-						/>{/if}
+					{#if !index.stale}
+						<CircleCheckIcon class="size-4 text-chart-3" />
+					{/if}
 					Index
 				</Card.Title>
 				<Card.Description>
@@ -172,7 +199,8 @@
 				/>
 				{#if status.location.config_path}
 					<p class="text-muted-foreground">
-						Config: <span class="font-mono text-xs">
+						Config:
+						<span class="font-mono text-xs">
 							{status.location.config_path}
 						</span>
 					</p>
@@ -185,9 +213,11 @@
 						<ul
 							class="space-y-0.5 font-mono text-xs text-muted-foreground"
 						>
-							{#each index.warnings as warning (warning)}<li>
+							{#each index.warnings as warning (warning)}
+								<li>
 									{warning}
-								</li>{/each}
+								</li>
+							{/each}
 						</ul>
 					</div>
 				{/if}

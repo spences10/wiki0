@@ -247,8 +247,8 @@
 			<Empty.Media variant="icon"><FileQuestionIcon /></Empty.Media>
 			<Empty.Title>Not an indexed document</Empty.Title>
 			<Empty.Description>
-				<code class="font-mono">{target}</code> isn't in the index. It may
-				be excluded, or new since the last index.
+				<code class="font-mono">{target}</code> isn't in the index. It
+				may be excluded, or new since the last index.
 			</Empty.Description>
 		</Empty.Header>
 	</Empty.Root>

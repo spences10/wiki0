@@ -155,22 +155,27 @@
 								onpointerenter={() => (active = node.id)}
 								onpointerleave={() => (active = null)}
 								onclick={() =>
-									(active = active === node.id ? null : node.id)}
+									(active = active === node.id ? null : node.id)
+								}
 							>
 								<g class="pop">
 									<circle class="hit" r={radius(node) + 6} />
 									<circle
 										r={radius(node)}
-										fill={is_current
-											? '#ffffff'
-											: is_old
-												? 'var(--destructive)'
-												: node.orphan
-													? 'transparent'
-													: color(node.folder)}
-										stroke={node.orphan
-											? color(node.folder)
-											: 'var(--background)'}
+										fill={
+											is_current
+												? '#ffffff'
+												: is_old
+													? 'var(--destructive)'
+													: node.orphan
+														? 'transparent'
+														: color(node.folder)
+										}
+										stroke={
+											node.orphan
+												? color(node.folder)
+												: 'var(--background)'
+										}
 										stroke-width="1.5"
 									/>
 									{#if is_current || is_old}
@@ -200,7 +205,8 @@
 								{active_node.id}
 							</p>
 							<p class="mt-1 text-xs opacity-75">
-								{neighbours.get(active_node.id)?.size ?? 0} linked documents{active_node.orphan
+								{neighbours.get(active_node.id)?.size ?? 0} linked
+								documents{active_node.orphan
 									? ', nothing links here'
 									: ''}
 							</p>

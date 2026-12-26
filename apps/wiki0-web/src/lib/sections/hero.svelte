@@ -130,8 +130,10 @@
 				{@html code.html}
 				<span
 					class="cite-tag"
-					style:--top={(Number(range.split('-')[0]) - code.from) /
-						(code.to - code.from + 1)}
+					style:--top={
+						(Number(range.split('-')[0]) - code.from) /
+						(code.to - code.from + 1)
+					}
 				>
 					cited :{range}
 				</span>

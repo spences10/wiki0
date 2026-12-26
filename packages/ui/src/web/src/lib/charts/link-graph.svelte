@@ -185,9 +185,9 @@
 											: 'stroke-destructive/70',
 									]}
 									stroke-width={1}
-									stroke-dasharray={link?.resolved
-										? undefined
-										: '3 3'}
+									stroke-dasharray={
+										link?.resolved ? undefined : '3 3'
+									}
 								/>
 							{/each}
 						</g>
@@ -198,14 +198,18 @@
 									cx={node.x}
 									cy={node.y}
 									r={radius(node)}
-									fill={node.missing || node.orphan
-										? 'var(--card)'
-										: color(node.group)}
-									stroke={node.missing
-										? 'var(--destructive)'
-										: node.orphan
-											? color(node.group)
-											: 'var(--card)'}
+									fill={
+										node.missing || node.orphan
+											? 'var(--card)'
+											: color(node.group)
+									}
+									stroke={
+										node.missing
+											? 'var(--destructive)'
+											: node.orphan
+												? color(node.group)
+												: 'var(--card)'
+									}
 									stroke-width={node.missing || node.orphan ? 1.5 : 1}
 									stroke-dasharray={node.missing ? '2 2' : undefined}
 									class={[
@@ -215,7 +219,8 @@
 										hovered?.id === node.id && 'brightness-125',
 									]}
 									onpointerdown={(event) =>
-										onpointerdown(event, node)}
+										onpointerdown(event, node)
+									}
 									{onpointermove}
 									{onpointerup}
 									onpointercancel={onpointerup}

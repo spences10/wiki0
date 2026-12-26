@@ -45,13 +45,11 @@
 >
 	{#snippet copy()}
 		<p>
-			wiki0 resolves Markdown links and <code
-				class="font-mono text-[0.9em]"
-			>
-				[[wikilinks]]
-			</code>, down to the heading. That's how the replaced decision
-			points to the one that replaced it, and why docs that others
-			link to rank a little higher.
+			wiki0 resolves Markdown links and
+			<code class="font-mono text-[0.9em]">[[wikilinks]]</code>, down
+			to the heading. That's how the replaced decision points to the
+			one that replaced it, and why docs that others link to rank a
+			little higher.
 		</p>
 	{/snippet}
 
@@ -74,9 +72,7 @@
 		<figcaption class="facts">
 			<p><span class="big">{counts.documents}</span> documents</p>
 			<p><span class="big">{counts.links}</span> links</p>
-			<p>
-				<span class="big">{counts.broken}</span> broken
-			</p>
+			<p><span class="big">{counts.broken}</span> broken</p>
 			<p class="text-sm">
 				This repo's docs, drawn outward from the current decision.
 			</p>
@@ -98,7 +94,8 @@
 		</p>
 		<Terminal title="wiki0 lint">
 			<pre
-				class="whitespace-pre-wrap text-muted-foreground">{#each runbook.split('\n') as text, index (index)}<span
+				class="whitespace-pre-wrap text-muted-foreground"
+			>{#each runbook.split('\n') as text, index (index)}<span
 						class={[broken.has(index + 1) && 'broken']}>{text}</span
 					>{'\n'}{/each}</pre>
 			<ul class="mt-2 grid gap-1">

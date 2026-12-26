@@ -68,14 +68,12 @@
 <Section id="ui" title="“Show me the docs”">
 	{#snippet copy()}
 		<p>
-			To read what your agent cites, ask it to show you. It runs <code
-				class="font-mono text-[0.9em]"
-			>
-				wiki0 ui
-			</code>, which starts a local docs browser and prints its
-			address. Every doc is rendered with working links, search opens
-			a result at its cited lines, and the health area shows the
-			index, lint and the link graph.
+			To read what your agent cites, ask it to show you. It runs
+			<code class="font-mono text-[0.9em]">wiki0 ui</code>, which
+			starts a local docs browser and prints its address. Every doc is
+			rendered with working links, search opens a result at its cited
+			lines, and the health area shows the index, lint and the link
+			graph.
 		</p>
 	{/snippet}
 
@@ -105,11 +103,14 @@
 				>
 					<span class="chrome" aria-hidden="true">
 						<span class="flex gap-1.5">
-							<span class="size-2.5 rounded-full bg-foreground/15"
+							<span
+								class="size-2.5 rounded-full bg-foreground/15"
 							></span>
-							<span class="size-2.5 rounded-full bg-foreground/15"
+							<span
+								class="size-2.5 rounded-full bg-foreground/15"
 							></span>
-							<span class="size-2.5 rounded-full bg-foreground/15"
+							<span
+								class="size-2.5 rounded-full bg-foreground/15"
 							></span>
 						</span>
 						<span class="address">127.0.0.1:4100</span>

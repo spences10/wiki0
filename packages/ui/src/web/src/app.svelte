@@ -44,8 +44,8 @@
 				</Empty.Title>
 				<Empty.Description>
 					This page needs the access token in the URL that
-					<code class="font-mono">wiki0 ui</code> prints. Run it again to
-					get the link.
+					<code class="font-mono">wiki0 ui</code> prints. Run it again
+					to get the link.
 				</Empty.Description>
 			</Empty.Header>
 		</Empty.Root>

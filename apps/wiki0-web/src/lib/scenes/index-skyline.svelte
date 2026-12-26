@@ -162,13 +162,16 @@
 	>
 		{#each colors as color, index (color)}
 			<li class="flex items-center gap-1.5">
-				<span class="size-2.5 rounded-sm" style:background={color}
+				<span
+					class="size-2.5 rounded-sm"
+					style:background={color}
 				></span>
 				{index === 0
 					? `under ${thresholds[0]}`
 					: index === colors.length - 1
 						? `${thresholds.at(-1)}+`
-						: `${thresholds[index - 1]}–${thresholds[index]}`} tokens
+						: `${thresholds[index - 1]}–${thresholds[index]}`}
+				tokens
 			</li>
 		{/each}
 	</ul>

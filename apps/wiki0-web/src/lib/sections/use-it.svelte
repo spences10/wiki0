@@ -114,9 +114,8 @@
 							inert={Boolean(hidden)}
 						>
 							<p class="text-muted-foreground">
-								For MCP clients, add <code
-									class="font-mono text-[0.9em]"
-								>
+								For MCP clients, add
+								<code class="font-mono text-[0.9em]">
 									@wiki0/mcp
 								</code>. The agent gets search, show, lint, index and
 								the link graph as tools.

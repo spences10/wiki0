@@ -99,8 +99,10 @@
 			{#each health as item (item.href)}
 				<Sidebar.MenuItem>
 					<Sidebar.MenuButton
-						isActive={router.route.name === 'health' &&
-							router.route.tab === item.tab}
+						isActive={
+							router.route.name === 'health' &&
+							router.route.tab === item.tab
+						}
 					>
 						{#snippet child({ props })}
 							<a href={item.href} {...props}>

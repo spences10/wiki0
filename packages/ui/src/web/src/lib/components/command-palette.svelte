@@ -122,7 +122,8 @@
 					<Command.Item
 						value="search-page"
 						onSelect={() =>
-							go(`/search?q=${encodeURIComponent(query.trim())}`)}
+							go(`/search?q=${encodeURIComponent(query.trim())}`)
+						}
 					>
 						<SearchIcon />
 						See all results and why they rank
@@ -139,7 +140,8 @@
 						onSelect={() =>
 							go(
 								`/docs/${document.path.split('/').map(encodeURIComponent).join('/')}`,
-							)}
+							)
+						}
 					>
 						<FileTextIcon />
 						<div class="flex min-w-0 flex-col">

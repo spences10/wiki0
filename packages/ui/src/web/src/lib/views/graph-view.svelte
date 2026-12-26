@@ -52,9 +52,9 @@
 			<Card.Title>Link graph</Card.Title>
 			<Card.Description>
 				{graph.nodes.length} documents · {graph.edges.length} links ·
-				{unresolved} broken · {orphans} orphans. Click a document to open
-				it or drag it to move it; drag the background to pan, scroll to
-				zoom.
+				{unresolved} broken · {orphans} orphans. Click a document to
+				open it or drag it to move it; drag the background to pan,
+				scroll to zoom.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content class="space-y-4">
@@ -64,7 +64,9 @@
 						{group_labels[group_by]}
 					</Select.Trigger>
 					<Select.Content>
-						{#each Object.entries(group_labels) as [value, label] (value)}
+						{#each
+							Object.entries(group_labels) as [value, label] (value)
+						}
 							<Select.Item {value}>{label}</Select.Item>
 						{/each}
 					</Select.Content>

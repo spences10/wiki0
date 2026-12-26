@@ -54,7 +54,7 @@
 		{#each headings as heading (heading.slug)}
 			<li
 				style:padding-left="{(heading.depth - top_depth) * 0.75 +
-					0.75}rem"
+				0.75}rem"
 			>
 				<a
 					href="#{heading.slug}"

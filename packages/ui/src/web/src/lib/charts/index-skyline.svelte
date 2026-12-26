@@ -68,8 +68,8 @@
 
 <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
 	<p class="text-sm text-muted-foreground">
-		The {data.paths.length} largest documents; each tower is one chunk,
-		in file order, as tall as its tokens.
+		The {data.paths.length} largest documents; each tower is one
+		chunk, in file order, as tall as its tokens.
 	</p>
 	<p class="text-xs text-muted-foreground max-sm:hidden">
 		Drag to turn
@@ -136,7 +136,8 @@
 				stroke="var(--card)"
 				class="skyline-tower cursor-pointer"
 				onBarClick={(_event: MouseEvent, detail: { data: Tower }) =>
-					open_tower(detail.data)}
+					open_tower(detail.data)
+				}
 			/>
 		</Svg>
 		<Tooltip.Root>
@@ -158,13 +159,16 @@
 >
 	{#each colors as color, index (color)}
 		<li class="flex items-center gap-1.5">
-			<span class="size-2.5 rounded-sm" style:background={color}
+			<span
+				class="size-2.5 rounded-sm"
+				style:background={color}
 			></span>
 			{index === 0
 				? `under ${thresholds[0]}`
 				: index === colors.length - 1
 					? `${thresholds.at(-1)}+`
-					: `${thresholds[index - 1]}–${thresholds[index]}`} tokens
+					: `${thresholds[index - 1]}–${thresholds[index]}`}
+			tokens
 		</li>
 	{/each}
 </ul>
