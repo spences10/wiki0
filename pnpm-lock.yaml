@@ -188,10 +188,10 @@ catalogs:
       version: 3.2.0
     '@fontsource-variable/martian-mono':
       specifier: ^6.0.0
-      version: 6.0.0
+      version: 6.0.1
     '@fontsource-variable/mona-sans':
       specifier: ^6.0.0
-      version: 6.0.0
+      version: 6.0.1
     '@fontsource/martian-mono':
       specifier: ^5.3.0
       version: 5.3.1
@@ -416,10 +416,10 @@ importers:
     devDependencies:
       '@fontsource-variable/martian-mono':
         specifier: 'catalog:'
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource-variable/mona-sans':
         specifier: 'catalog:'
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource/martian-mono':
         specifier: 'catalog:'
         version: 5.3.1
@@ -621,10 +621,10 @@ importers:
     devDependencies:
       '@fontsource-variable/martian-mono':
         specifier: 'catalog:'
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource-variable/mona-sans':
         specifier: 'catalog:'
-        version: 6.0.0
+        version: 6.0.1
       '@lucide/svelte':
         specifier: 'catalog:'
         version: 1.96.0(svelte@5.63.0)
@@ -868,11 +868,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/martian-mono@6.0.0':
-    resolution: {integrity: sha512-7ceLF9LUp3h1gBft7Ic2mD59zzB/k6sDSg/5+0yY8Z0oZdAisJeZAqGcdOdfwK3sLw8YAFHgoFyNPROQMR54fA==}
+  '@fontsource-variable/martian-mono@6.0.1':
+    resolution: {integrity: sha512-ddggG0CK2/wTC8nTcGP2Q6jc2/D7WLOgcidx03Hq3hD8M9umJYE97JVSo/2WZTX1Q7hMy2/MTADQZ0tz7yuIfg==}
 
-  '@fontsource-variable/mona-sans@6.0.0':
-    resolution: {integrity: sha512-Ym78L9bxle4Laf1Z4KNo+5hnuaRxOnOaJZaTzz9la6V4lpOx3mvSHOonSnXLlXN6OzV2ljHpffazIzTxOTWWHw==}
+  '@fontsource-variable/mona-sans@6.0.1':
+    resolution: {integrity: sha512-hYYj+Dg5VX/gN7OEiTF6c8zpXCpZwbE3GyNQmvFQLCklv4TkeqW7G29jyZ1vS9cE8f39Ff1Wt5U4RhCCerQkug==}
 
   '@fontsource/martian-mono@5.3.1':
     resolution: {integrity: sha512-Ang8SfA2tg4BV4McDkanrCwCWVSuL1Grl02Vhbn8SleKeVdvmn3WE9+PemfUPWGM3jhqk0YldNUFpsaits8WgQ==}
@@ -2993,9 +2993,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/martian-mono@6.0.0': {}
+  '@fontsource-variable/martian-mono@6.0.1': {}
 
-  '@fontsource-variable/mona-sans@6.0.0': {}
+  '@fontsource-variable/mona-sans@6.0.1': {}
 
   '@fontsource/martian-mono@5.3.1': {}
 
